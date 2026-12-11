@@ -4,9 +4,9 @@ What each Bambu Lab model has in Home Assistant, and which entities depend on it
 
 [← Documentation](README.md)
 
-**On this page:** [Models to know](#models-to-know) · [Hardware](#hardware-at-a-glance) · [Chamber](#chamber) · [Fans](#fans) · [Temperature limits](#temperature-limits) · [Camera](#camera) · [AI detection](#ai-detection) · [Drying](#drying-from-home-assistant) · [AMS units](#ams-units-per-printer) · [Firmware and BamBuddy's report](#what-depends-on-firmware-or-on-bambuddys-report) · [Model codes](#model-codes)
+**On this page:** [Models to know](#models-to-know) · [Hardware](#hardware-at-a-glance) · [Chamber](#chamber) · [Fans](#fans) · [Temperature limits](#temperature-limits) · [Camera](#camera) · [AI detection](#ai-detection) · [Drying](#drying-from-home-assistant) · [AMS units](#ams-units-per-printer) · [Firmware and PrintBuddy's report](#what-depends-on-firmware-or-on-printbuddys-report) · [Model codes](#model-codes)
 
-The integration knows some things by the model. Others it learns from what BamBuddy reports: these columns say *reported*, and they tell what BamBuddy says, not what a printer can do.
+The integration knows some things by the model. Others it learns from what PrintBuddy reports: these columns say *reported*, and they tell what PrintBuddy says, not what a printer can do.
 
 "H2 series" means the H2S, H2D, H2D Pro and H2C; "X1 series" the X1, X1C and X1E; "P1 series" the P1P and P1S; "A series" the A1 mini, A1 and A2L.
 
@@ -50,7 +50,7 @@ The integration knows some things by the model. Others it learns from what BamBu
 | H3C | yes | yes | yes |
 
 - **An airduct** brings the *Airduct mode* select and the *Ventilation* fan. Which fans it runs: [Per model](chamber.md#per-model).
-- **Chamber temperature** exists only if BamBuddy reports a value at setup, **Chamber target temperature** only if it reports a heater. Should either come later, the entry reloads once by itself.
+- **Chamber temperature** exists only if PrintBuddy reports a value at setup, **Chamber target temperature** only if it reports a heater. Should either come later, the entry reloads once by itself.
 
 ## Fans
 
@@ -66,8 +66,8 @@ The integration knows some things by the model. Others it learns from what BamBu
 | H3C | yes | yes | if reported | no | no | yes |
 
 - **Fan speeds** are in %, settable, in steps of 10 as Bambu's apps show them.
-- **Disabled at first:** the stock X1 has no [auxiliary fan](glossary.md#auxiliary-fan), and the P1P neither that nor a chamber fan. Kits add them and BamBuddy cannot tell, so the entities exist, disabled ([turn one on](entities.md#disabled-entities)).
-- **If reported:** the entity comes once BamBuddy reports the fan, a moment after it connects. On the P2S that is the External Exhaust Fan kit, or the left auxiliary fan as an accessory.
+- **Disabled at first:** the stock X1 has no [auxiliary fan](glossary.md#auxiliary-fan), and the P1P neither that nor a chamber fan. Kits add them and PrintBuddy cannot tell, so the entities exist, disabled ([turn one on](entities.md#disabled-entities)).
+- **If reported:** the entity comes once PrintBuddy reports the fan, a moment after it connects. On the P2S that is the External Exhaust Fan kit, or the left auxiliary fan as an accessory.
 - **The left auxiliary fan** column shows the known cases: built into the X2D, an accessory on the P2S, and the H3C, which reports it.
 - **The X2D** has a left and a right auxiliary fan, and no plain *Auxiliary fan*.
 - **The base P2S** has neither a chamber fan nor an exhaust fan.
@@ -88,24 +88,24 @@ The target entities take these values, in °C. Their lowest value (0 °C, 32 °F
 | X2D | 300 | 300 | 120 | 120 | 65 |
 | H2S, H2D, H2D Pro, H2C, H3C | 350 | 320 | 120 | 120 | 65 |
 
-- **The H2 series and the H3C** reach 350 °C, but the target stops at 320 °C. That is BamBuddy's limit: nozzle 320 °C, bed 140 °C, chamber 65 °C.
+- **The H2 series and the H3C** reach 350 °C, but the target stops at 320 °C. That is PrintBuddy's limit: nozzle 320 °C, bed 140 °C, chamber 65 °C.
 - **The X1 and X1C bed:** 110 °C on 220 V, 120 °C on 110 V. The table holds the higher value, so no printer is refused what it reaches.
 - **The chamber column** needs a reported heater: the X1E and the H2D Pro only from BamBuddy 1.3.0.
 
 ## Camera
 
-| Model | Most frames a second | What BamBuddy streams | *Camera frame rate* entity |
+| Model | Most frames a second | What PrintBuddy streams | *Camera frame rate* entity |
 |---|---|---|---|
 | A1 mini, A1, A2L, P1P, P1S | 5 | chamber image | no |
 | P2S, X1, X1C, X1E, X2D, H2S, H2D, H2D Pro, H2C, H3C | 30 | camera stream | yes |
 
 - ***Camera frame rate*** goes from 5 up, in steps of 5. More: [Camera](dashboard-card.md#camera).
-- **An external camera** set in BamBuddy's printer settings gives 15 on every model, so an A1 with one gets the entity too.
+- **An external camera** set in PrintBuddy's printer settings gives 15 on every model, so an A1 with one gets the entity too.
 - **Measured:** an A1 and an A1 mini send the chamber image at about 0.47 frames a second, whatever is asked.
 
 ## AI detection
 
-The printer's own detection, not BamBuddy's. Each is a switch the model has or does not have.
+The printer's own detection, not PrintBuddy's. Each is a switch the model has or does not have.
 
 | Model | AI print monitoring | First layer inspection | Build plate detection | Spaghetti detection | Purge chute pile-up detection | Nozzle clumping detection | Air printing detection |
 |---|---|---|---|---|---|---|---|
@@ -139,13 +139,13 @@ For an [AMS 2 Pro](glossary.md#ams-2-pro), [AMS HT](glossary.md#ams-ht) or [AMS 
 | H2D Pro | On any firmware; during a print from 01.02.00.00 |
 | H3C | On any firmware; not during a print |
 
-- **On any firmware** means BamBuddy names no minimum firmware.
-- **During a print** is what BamBuddy reports by firmware. A printer that cannot dry during a print refuses, and the integration says so.
-- **These are BamBuddy's numbers.** Bambu's [drying page](https://wiki.bambulab.com/en/ams-2-pro/manual/drying-function) lists fewer printers.
+- **On any firmware** means PrintBuddy names no minimum firmware.
+- **During a print** is what PrintBuddy reports by firmware. A printer that cannot dry during a print refuses, and the integration says so.
+- **These are PrintBuddy's numbers.** Bambu's [drying page](https://wiki.bambulab.com/en/ams-2-pro/manual/drying-function) lists fewer printers.
 
 ## AMS units per printer
 
-These are the printers' limits, not the integration's: it shows the units BamBuddy reports.
+These are the printers' limits, not the integration's: it shows the units PrintBuddy reports.
 
 | Printer | AMS units |
 |---|---|
@@ -160,25 +160,25 @@ Source: Bambu's [AMS compatibility guide](https://wiki.bambulab.com/en/ams/manua
 
 An AMS HT has [one slot](entities.md#ams-units), an AMS 3H nine, the others four.
 
-## What depends on firmware or on BamBuddy's report
+## What depends on firmware or on PrintBuddy's report
 
 | What | Depends on |
 |---|---|
-| Two nozzles | BamBuddy's report |
-| Chamber temperature | BamBuddy's report at setup; the H2D Pro's from BamBuddy 1.3.0 |
-| Chamber heater | BamBuddy's report; the H2D Pro's and X1E's from BamBuddy 1.3.0 |
-| P2S exhaust fan | BamBuddy's report of the kit, a moment after it connects |
-| Left auxiliary fan (X2D: right) | BamBuddy's report, a moment after it connects |
+| Two nozzles | PrintBuddy's report |
+| Chamber temperature | PrintBuddy's report at setup; the H2D Pro's from BamBuddy 1.3.0 |
+| Chamber heater | PrintBuddy's report; the H2D Pro's and X1E's from BamBuddy 1.3.0 |
+| P2S exhaust fan | PrintBuddy's report of the kit, a moment after it connects |
+| Left auxiliary fan (X2D: right) | PrintBuddy's report, a moment after it connects |
 | AI detection of an H2D | Firmware 01.01.02.08 |
-| Starting drying | BamBuddy's report, by firmware |
-| Camera rate | An external camera set in BamBuddy |
-| AMS filament backup state | BamBuddy's report; unknown on the A1 and P1 series before BamBuddy 1.3.0 |
+| Starting drying | PrintBuddy's report, by firmware |
+| Camera rate | An external camera set in PrintBuddy |
+| AMS filament backup state | PrintBuddy's report; unknown on the A1 and P1 series before BamBuddy 1.3.0 |
 
-**A printer without a model:** BamBuddy has none stored, so it gets only what every printer has. That means no door, airduct, storage or auxiliary fan entities, no AI detection, and a camera at 5 frames a second at most. To mend it: [A printer has only a few entities](troubleshooting.md#a-printer-has-only-a-few-entities-and-its-name-shows-no-model).
+**A printer without a model:** PrintBuddy has none stored, so it gets only what every printer has. That means no door, airduct, storage or auxiliary fan entities, no AI detection, and a camera at 5 frames a second at most. To mend it: [A printer has only a few entities](troubleshooting.md#a-printer-has-only-a-few-entities-and-its-name-shows-no-model).
 
 ## Model codes
 
-BamBuddy may store a printer under a code. Device names then say the model, and the printer gets that model's entities. Under `BL-P002` and `BL-P003` BamBuddy treats the camera as a chamber image (5 frames a second, no *Camera frame rate*), and the *reported* columns follow what BamBuddy reports for that code.
+PrintBuddy may store a printer under a code. Device names then say the model, and the printer gets that model's entities. Under `BL-P002` and `BL-P003` PrintBuddy treats the camera as a chamber image (5 frames a second, no *Camera frame rate*), and the *reported* columns follow what PrintBuddy reports for that code.
 
 | Model | Codes |
 |---|---|

@@ -1,6 +1,6 @@
 # Configuration
 
-Connect Home Assistant to BamBuddy, choose your printers, and change either later.
+Connect Home Assistant to PrintBuddy, choose your printers, and change either later.
 
 [← Documentation](README.md)
 
@@ -8,11 +8,11 @@ Connect Home Assistant to BamBuddy, choose your printers, and change either late
 
 ## Before you start
 
-- **BamBuddy 1.2.5.7 or newer** (an H3C needs 1.3.1). BamBuddy shows its version at the foot of its menu and in **Settings → General**, card **Updates**.
-- **Home Assistant must reach BamBuddy** over your network.
-- **Your printers added in BamBuddy first** ([BamBuddy's documentation](https://wiki.bambuddy.cool)). The integration shows what BamBuddy manages.
+- **BamBuddy 1.2.5.7 or newer** (an H3C needs 1.3.1). PrintBuddy shows its version at the foot of its menu and in **Settings → General**, card **Updates**.
+- **Home Assistant must reach PrintBuddy** over your network.
+- **Your printers added in PrintBuddy first** ([PrintBuddy's documentation](https://wiki.printbuddy.tech)). The integration shows what PrintBuddy manages.
 - **An API key:** [Create an API key](../README.md#create-an-api-key) has the steps.
-- **For the controls:** the printer's [developer LAN mode](glossary.md#developer-lan-mode). Without it the printer ignores the commands BamBuddy passes on.
+- **For the controls:** the printer's [developer LAN mode](glossary.md#developer-lan-mode). Without it the printer ignores the commands PrintBuddy passes on.
 
 ## What each permission opens
 
@@ -36,21 +36,21 @@ The integration refuses a key without **Read Status**, **Control Printer** and *
 | Marking maintenance done | **Manage Maintenance** |
 | Assigning spools of the inventory to a slot, and removing them | **Manage Inventory** |
 
-- **Without Manage Inventory**, the spool BamBuddy assigned to a slot still shows. Only the way to assign one from Home Assistant is missing.
+- **Without Manage Inventory**, the spool PrintBuddy assigned to a slot still shows. Only the way to assign one from Home Assistant is missing.
 - **A permission counts only as far as the key's owner may do it.** A ticked permission its owner lacks counts as missing.
 - **The live connection** is not needed: a key whose owner may not connect still works, and the status comes with the read every 10 seconds.
-- **No API key can create, change or delete a smart plug.** That is BamBuddy's rule, so BamBuddy's own *Auto Off* cannot be set from Home Assistant.
-- **BamBuddy cannot add a permission to an existing key.** If one is missing, create a new key and enter it as [When the key stops working](#when-the-key-stops-working) says.
+- **No API key can create, change or delete a smart plug.** That is PrintBuddy's rule, so PrintBuddy's own *Auto Off* cannot be set from Home Assistant.
+- **PrintBuddy cannot add a permission to an existing key.** If one is missing, create a new key and enter it as [When the key stops working](#when-the-key-stops-working) says.
 
-## BamBuddy's authentication
+## PrintBuddy's authentication
 
-BamBuddy enforces the permissions only while its authentication is on (**Settings → Authentication**).
+PrintBuddy enforces the permissions only while its authentication is on (**Settings → Authentication**).
 
-With it off, BamBuddy answers every request, whatever key it carries or none. Anyone who can reach BamBuddy can then control your printers. Turning authentication on before you create the key is recommended.
+With it off, PrintBuddy answers every request, whatever key it carries or none. Anyone who can reach PrintBuddy can then control your printers. Turning authentication on before you create the key is recommended.
 
-The integration checks the key either way: it takes only a key BamBuddy knows, with the three permissions.
+The integration checks the key either way: it takes only a key PrintBuddy knows, with the three permissions.
 
-A key created while authentication was off keeps working once you turn it on, limited by its permissions alone. A key created afterwards as an administrator also gets an owner, which BamBuddy recommends: see its [API Keys & Webhooks](https://wiki.bambuddy.cool/features/api-keys/).
+A key created while authentication was off keeps working once you turn it on, limited by its permissions alone. A key created afterwards as an administrator also gets an owner, which PrintBuddy recommends: see its [API Keys & Webhooks](https://wiki.printbuddy.tech/features/api-keys/).
 
 ## Set up
 
@@ -58,41 +58,41 @@ The steps are in the [README](../README.md#set-up-the-integration). The form ask
 
 | Field | What to enter |
 |---|---|
-| **BamBuddy address** | The address you open BamBuddy with in your browser, such as `192.168.1.20:8000` or `https://bambuddy.example.com` |
-| **API key** | The key from BamBuddy, with all three permissions |
+| **PrintBuddy address** | The address you open PrintBuddy with in your browser, such as `192.168.1.20:8000` or `https://printbuddy.example.com` |
+| **API key** | The key from PrintBuddy, with all three permissions |
 | **Verify SSL certificate** | Matters only for an `https` address. Turn it off for a self-signed certificate |
 
 - **Without `http://` or `https://`** the address counts as `http://`.
-- **With the [BamBuddy app](https://github.com/Spegeli/homeassistant-app-bambuddy):** use the address you open BamBuddy with, such as `http://homeassistant.local:8000`, not `localhost`.
-- **Names come from BamBuddy:** a name given in Home Assistant, also under **Name and assign**, goes back to BamBuddy's ([Names](entities.md#names)).
-- **BamBuddy has no printers yet?** The integration starts with BamBuddy's own figures. Add printers later, as below.
+- **With the [PrintBuddy app](https://github.com/vmhomelab/printbuddy-ha-addon):** use the address you open PrintBuddy with, such as `http://homeassistant.local:8000`, not `localhost`.
+- **Names come from PrintBuddy:** a name given in Home Assistant, also under **Name and assign**, goes back to PrintBuddy's ([Names](entities.md#names)).
+- **PrintBuddy has no printers yet?** The integration starts with PrintBuddy's own figures. Add printers later, as below.
 
-Your printers are then under **Settings → Devices & services → BamBuddy**. Next: the [dashboard card](dashboard-card.md#add-the-card).
+Your printers are then under **Settings → Devices & services → PrintBuddy**. Next: the [dashboard card](dashboard-card.md#add-the-card).
 
 ## Add and remove printers
 
-1. On the BamBuddy entry, choose **Configure** (a ⚙ in recent Home Assistant versions), then **Manage printers**.
-2. **Add printers** lists the printers of your BamBuddy that are not added yet.
-3. **Remove printers** removes them from Home Assistant again, with their AMS units, smart plugs and entities. Nothing changes in BamBuddy.
+1. On the PrintBuddy entry, choose **Configure** (a ⚙ in recent Home Assistant versions), then **Manage printers**.
+2. **Add printers** lists the printers of your PrintBuddy that are not added yet.
+3. **Remove printers** removes them from Home Assistant again, with their AMS units, smart plugs and entities. Nothing changes in PrintBuddy.
 
 You can also delete a printer's device on its device page (**⋮ → Delete**).
 
-**A printer removed in BamBuddy** shows up under **Settings → Repairs**. **Remove printer** there removes it here as well, and **Remove printers** under **Configure → Manage printers** removes several at once.
+**A printer removed in PrintBuddy** shows up under **Settings → Repairs**. **Remove printer** there removes it here as well, and **Remove printers** under **Configure → Manage printers** removes several at once.
 
-Leave the notice, and the printer comes back by itself within a minute once BamBuddy lists it again (found by its serial number), with its devices, entities and history. A printer you removed stays removed: add it again under **Add printers**.
+Leave the notice, and the printer comes back by itself within a minute once PrintBuddy lists it again (found by its serial number), with its devices, entities and history. A printer you removed stays removed: add it again under **Add printers**.
 
 ## Another address or server
 
-1. On the BamBuddy entry, choose **⋮ → Reconfigure**.
-2. Change **BamBuddy address**, **New API key** or **Verify SSL certificate**. The form never shows the stored API key: leave the field empty to keep it.
+1. On the PrintBuddy entry, choose **⋮ → Reconfigure**.
+2. Change **PrintBuddy address**, **New API key** or **Verify SSL certificate**. The form never shows the stored API key: leave the field empty to keep it.
 3. Only the key or the certificate check changed? That is all.
-4. A new address leads to a second step. Say under **Which BamBuddy server is it?** whether it is the same one or another.
-5. Under **Add printers of this BamBuddy server**, tick those it has that this entry lacks, if you want them.
+4. A new address leads to a second step. Say under **Which PrintBuddy server is it?** whether it is the same one or another.
+5. Under **Add printers of this PrintBuddy server**, tick those it has that this entry lacks, if you want them.
 6. **Confirm the switch** shows the address and which printers are **Kept**, **Removed** and **Added**. Nothing changes until you choose **Switch**; closing the dialog leaves everything as it is.
 
 Printers are found at the new address by their serial numbers. Which server you say it is decides the rest:
 
-| What | The same BamBuddy server | Another BamBuddy server |
+| What | The same PrintBuddy server | Another PrintBuddy server |
 |---|---|---|
 | The server's own figures (print statistics, storage …) | Carry on | Start afresh: history deleted, entity IDs stay |
 | Printers found there | Keep devices, entities and history | Keep devices, entities and history |
@@ -105,36 +105,36 @@ Printers are found at the new address by their serial numbers. Which server you 
 - The others get new ones.
 - Plugs the new server does not have for these printers are removed.
 
-## A second BamBuddy server
+## A second PrintBuddy server
 
-Each BamBuddy server is an entry of its own: add the integration again with the other address. The entity IDs of the second server's own figures end in `_2`.
+Each PrintBuddy server is an entry of its own: add the integration again with the other address. The entity IDs of the second server's own figures end in `_2`.
 
 - **One address, one entry.** An address another entry uses is refused.
-- **A printer comes through one entry.** Setup and **Add printers** leave out printers another BamBuddy entry already has, and name that entry.
+- **A printer comes through one entry.** Setup and **Add printers** leave out printers another PrintBuddy entry already has, and name that entry.
 - **Reconfigure does not leave them out.** A printer it adds that another entry holds gets a second device, with IDs ending in `_2`.
 
 ## When the key stops working
 
 | What happened | What you see | What to do |
 |---|---|---|
-| BamBuddy no longer accepts the key | An entry under **Settings → Repairs**, and the BamBuddy entry under **Settings → Devices & services** | Enter a new key in the dialog they lead to |
-| The key lacks a permission, for example because its owner lost a right in BamBuddy | Within ten minutes, an entry under **Settings → Repairs** | Read the dialog: ✓ marks what the stored key has, ✗ what it lacks |
-| The key's owner is deactivated or deleted in BamBuddy | The same way, a dialog that says so | Create a new key as an active user |
+| PrintBuddy no longer accepts the key | An entry under **Settings → Repairs**, and the PrintBuddy entry under **Settings → Devices & services** | Enter a new key in the dialog they lead to |
+| The key lacks a permission, for example because its owner lost a right in PrintBuddy | Within ten minutes, an entry under **Settings → Repairs** | Read the dialog: ✓ marks what the stored key has, ✗ what it lacks |
+| The key's owner is deactivated or deleted in PrintBuddy | The same way, a dialog that says so | Create a new key as an active user |
 
-While the key only lacks a permission, the values go on, and a control BamBuddy refuses says why. Once BamBuddy no longer accepts the key, the values are unavailable until you enter a new one. Either way your devices, entities and their history are kept.
+While the key only lacks a permission, the values go on, and a control PrintBuddy refuses says why. Once PrintBuddy no longer accepts the key, the values are unavailable until you enter a new one. Either way your devices, entities and their history are kept.
 
 Gave the owner the right back? The notice clears by itself at the next check, within ten minutes; or leave the dialog's field empty to check the stored key at once.
 
 ## Live updates
 
-On the BamBuddy entry, choose **Configure → Settings → Live updates**. Each time it opens, the page tests BamBuddy's [live connection](glossary.md#live-connection) and says whether it is open or why it does not open. A test that fails: [Changes show only seconds later](troubleshooting.md#changes-show-only-seconds-later).
+On the PrintBuddy entry, choose **Configure → Settings → Live updates**. Each time it opens, the page tests PrintBuddy's [live connection](glossary.md#live-connection) and says whether it is open or why it does not open. A test that fails: [Changes show only seconds later](troubleshooting.md#changes-show-only-seconds-later).
 
 | Setting | What it does |
 |---|---|
 | **Use live updates** | Off: no live connection and no attempts to open one. The read every 10 seconds and the reads after a command stay |
 | **Reads after live messages, per printer at most** | Spaces the reads the live connection sets off: **every second** (the default), **every 2 seconds** or **every 5 seconds** |
 
-Reading less often spares BamBuddy and keeps Home Assistant's history smaller, which helps with many printers or a small computer. Saved, both apply at once.
+Reading less often spares PrintBuddy and keeps Home Assistant's history smaller, which helps with many printers or a small computer. Saved, both apply at once.
 
 Home Assistant's own **⋮ → System options → Enable polling for changes** on the entry stops the timed reads. That means each printer's 10-second read and the reads of the smart plugs, the spool inventory, the statistics and the update checks. The reads the live connection sets off and those after a command go on.
 

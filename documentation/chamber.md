@@ -79,7 +79,7 @@ What the chamber and its ventilation are on each model:
 | H3C | Heater, up to 65 °C | Exhaust fan | — |
 | P2S | **Keep warm**, no heater | Auxiliary fan; with the External Exhaust Fan kit also its exhaust fan | The auxiliary fan circulates through the filter |
 
-The X2D's right auxiliary fan and the P2S's kit join once BamBuddy reports them. An H2D Pro on BamBuddy 1.2.5.7 has no chamber target or chamber temperature: see [Known limitations](troubleshooting.md#known-limitations). Until BamBuddy reports the heater, its row reads **Keep warm**, as on the P2S.
+The X2D's right auxiliary fan and the P2S's kit join once PrintBuddy reports them. An H2D Pro on BamBuddy 1.2.5.7 has no chamber target or chamber temperature: see [Known limitations](troubleshooting.md#known-limitations). Until PrintBuddy reports the heater, its row reads **Keep warm**, as on the P2S.
 
 The Status tab's chamber tile shows what the chamber does: its target, *Ventilation 60 %*, *Keep warm* or *Off*. A tap opens its target or sensor, or the ventilation while it runs.
 

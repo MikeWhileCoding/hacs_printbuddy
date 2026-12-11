@@ -4,7 +4,7 @@ Load, set and dry filament from the card's Filament tab.
 
 [← Documentation](README.md)
 
-**Needs:** an [AMS](glossary.md#ams) or an [external spool](glossary.md#external-spool). The same can be done with [actions](actions.md#filament-and-slots). Spools from BamBuddy's inventory have [a page of their own](spool-inventory.md).
+**Needs:** an [AMS](glossary.md#ams) or an [external spool](glossary.md#external-spool). The same can be done with [actions](actions.md#filament-and-slots). Spools from PrintBuddy's inventory have [a page of their own](spool-inventory.md).
 
 ## The Filament tab
 
@@ -21,7 +21,7 @@ From three units on, each unit shows only its head, colors and drying at first; 
 | **In use** | It feeds the printer now; a ring marks it |
 | **Empty** | No spool sits in the slot |
 | **Not set** | A spool sits there, but nothing describes it |
-| A second name | [The spool from BamBuddy's inventory](spool-inventory.md#what-the-card-shows) |
+| A second name | [The spool from PrintBuddy's inventory](spool-inventory.md#what-the-card-shows) |
 
 - Without a chip the AMS cannot estimate what is left; an inventory spool brings its own figure.
 - An [AMS HT](glossary.md#ams-ht) has one slot, the H3C's [AMS 3H](glossary.md#ams-3h) nine.
@@ -40,9 +40,9 @@ To load, the printer heats the nozzle, unloads the current filament and loads th
 |---|---|
 | While a print runs | Pause the print first |
 | During a filament change | Wait until it is done |
-| From an AMS HT, with BamBuddy before 1.3.0 | Only BamBuddy 1.3.0 and newer load from it: update BamBuddy, or load on the printer's screen |
+| From an AMS HT, before BamBuddy 1.3.0 | Only BamBuddy 1.3.0 and newer load from it: update PrintBuddy, or load on the printer's screen |
 | From an H3C's external input (*External 1–9*) | BamBuddy 1.3.1 does not load from them: load on the printer's screen |
-| An AMS slot through a Filament Track Switch | **Load** is refused, as the load must name its nozzle: load on the printer or in BamBuddy |
+| An AMS slot through a Filament Track Switch | **Load** is refused, as the load must name its nozzle: load on the printer or in PrintBuddy |
 
 On a printer with a [Filament Track Switch](glossary.md#filament-track-switch), the external spools load as usual.
 
@@ -77,14 +77,14 @@ The list holds the [filament profiles](glossary.md#filament-profile) [Bambu Stud
 
 | Missing | Why | What to do |
 |---|---|---|
-| Your own profile | Only Bambu Studio's are listed | Set it on the printer or in BamBuddy |
+| Your own profile | Only Bambu Studio's are listed | Set it on the printer or in PrintBuddy |
 | TPU (all but *TPU for AMS*) in an AMS slot | Bambu Studio does not allow it in the AMS; only the A2L's AMS Lite takes it | Put it on an external spool, or use a *TPU for AMS* profile |
 | Bambu's PET-CF, PA6-CF, PPS-CF or PPA-CF in an AMS slot | Bambu Studio does not allow them in the AMS; the H3C's AMS 3H takes all but PPA-CF | Put it on an external spool |
 | 2.85 mm TPU | Only the H3C's TPU tool takes it | Its spool goes through the bypass feed of the slot before that tool (slot 8 as delivered), and the printer reports it on that tool's input (*External 8*). The card shows it in the slot's row, and setting or assigning it goes to the input. That place takes nothing else. |
 | A filament for another printer or nozzle size | Bambu Studio does not offer it here | Change the nozzle, or use another filament |
 | A filament on one side only | Bambu Studio allows it on the other nozzle | Use a slot that feeds that nozzle |
 | Most filaments on an H2D or H2D Pro with a TPU high-flow nozzle | That nozzle takes TPU only | Change the nozzle |
-| Everything | Bambu Studio offers nothing for this slot and nozzle | Set a profile on the printer or in BamBuddy |
+| Everything | Bambu Studio offers nothing for this slot and nozzle | Set a profile on the printer or in PrintBuddy |
 
 A slot set to a profile the list lacks shows **Keep the current profile** in the vendor field, and a line says what that profile is. Colors and K profiles can still be changed there.
 
@@ -96,14 +96,14 @@ The dialog then offers only the slot's tools, and `bambuddy.set_filament` refuse
 
 A K profile is a saved flow calibration ([K profile in the Glossary](glossary.md#k-profile)). The field **K profile (flow dynamics)** offers the printer's default and the profiles saved on the printer for this filament.
 
-If unsure, leave it as it is. Until you save profiles of your own, the printer uses its default. They come from the flow dynamics calibration in Bambu Studio, or from BamBuddy.
+If unsure, leave it as it is. Until you save profiles of your own, the printer uses its default. They come from the flow dynamics calibration in Bambu Studio, or from PrintBuddy.
 
-The field can be chosen at once; the printer's own profiles join when it answers. BamBuddy asks up to three times, so that takes about 16 seconds at most.
+The field can be chosen at once; the printer's own profiles join when it answers. PrintBuddy asks up to three times, so that takes about 16 seconds at most.
 
 | The dialog says | Meaning |
 |---|---|
 | Asking the printer for its K profiles … | Waiting for the answer |
-| The printer does not answer at once. | Five seconds passed; BamBuddy asks again |
+| The printer does not answer at once. | Five seconds passed; PrintBuddy asks again |
 | No K profiles of your own are saved … | The printer has none for this nozzle diameter |
 | The printer did not answer in time. | Close the dialog and open it once more |
 
@@ -118,7 +118,7 @@ Both are in the slot's ✏️ dialog, and wait for a running print. A paused pri
 | **Reset slot** | Clears the slot's material and color, after a question | Only for a slot that is set: not **Empty** or **Not set** |
 | **Read the chip again** | The AMS reads the spool's chip anew | AMS slots only, and only while no filament is loaded |
 
-A spool with a chip shows again once the AMS reads the chip. A reset also ends the slot's assignment in [BamBuddy's inventory](spool-inventory.md).
+A spool with a chip shows again once the AMS reads the chip. A reset also ends the slot's assignment in [PrintBuddy's inventory](spool-inventory.md).
 
 ## Dry filament
 
@@ -136,15 +136,15 @@ The dialog suggests the gentlest temperature among the loaded spools, as hotter 
 | AMS HT | 45–85 °C | 1–24 h |
 | AMS 3H | 45–85 °C | 1–24 h |
 
-**Stop drying** asks first. While it dries, the row shows the time left. It shows the temperature only for a drying started through BamBuddy or Home Assistant: BamBuddy does not learn the temperature of one started on the printer.
+**Stop drying** asks first. While it dries, the row shows the time left. It shows the temperature only for a drying started through PrintBuddy or Home Assistant: PrintBuddy does not learn the temperature of one started on the printer.
 
 | What happens | Why | What to do |
 |---|---|---|
 | **Start and stop it on the printer's screen.** | The A1, A1 mini, P1P and P1S dry only from there; older firmware not from here | Use the printer's screen, or update it |
 | The printer cannot dry while it prints | Its firmware does not allow it | Start the drying once the print is done |
-| The countdown stands still | The printer still counts the unit as drying | Stop it on the printer or in BamBuddy, then start again |
+| The countdown stands still | The printer still counts the unit as drying | Stop it on the printer or in PrintBuddy, then start again |
 | **Dry** waits | A filament change runs | Wait until it is done |
-| Another reason from BamBuddy | The printer's own, such as its power or filament at the outlet | Follow what it says |
+| Another reason from PrintBuddy | The printer's own, such as its power or filament at the outlet | Follow what it says |
 
 ## Filament backup
 
@@ -152,11 +152,11 @@ The switch **AMS filament backup** sits below the units. When a spool runs out, 
 
 - **Two nozzles:** only spools on the same side.
 - **External spools** take no part.
-- **State unknown:** BamBuddy cannot read it on the A1 and P1 series before BamBuddy 1.3.0. Turning it on or off works all the same.
+- **State unknown:** PrintBuddy cannot read it on the A1 and P1 series before BamBuddy 1.3.0. Turning it on or off works all the same.
 
 ## The external spool
 
-The spool holder outside the AMS shows below the units; two-nozzle printers have a left and a right one. It has no chip reader, and BamBuddy never reports a spool on it, so it holds what you set.
+The spool holder outside the AMS shows below the units; two-nozzle printers have a left and a right one. It has no chip reader, and PrintBuddy never reports a spool on it, so it holds what you set.
 
 - **Load** and **Unload** work as for a slot.
 - **Set filament** needs no spool in place, and the list also holds what the AMS may not take.
@@ -170,13 +170,13 @@ The option `show_external_spool` hides it on a printer with an AMS. One the prin
 
 Each unit is a device known by its serial number. It keeps its device, entities and history wherever on the printer it is plugged in.
 
-**Replaced:** a replacement unit with a serial of its own is a new device with its own IDs (an AMS Lite, or a unit BamBuddy reports with the serial "N/A", stays the same device while BamBuddy reports no serial). The old one stays with unavailable entities until you delete it; its device page offers Delete once the printer no longer reports it.
+**Replaced:** a replacement unit with a serial of its own is a new device with its own IDs (an AMS Lite, or a unit PrintBuddy reports with the serial "N/A", stays the same device while PrintBuddy reports no serial). The old one stays with unavailable entities until you delete it; its device page offers Delete once the printer no longer reports it.
 
 **Moved to another printer:** the unit is a new device there. Delete its old device first, and it gets the plain entity IDs; otherwise they end in `_2`.
 
 **An AMS Lite that gets its serial:** BamBuddy 1.2.5.7 reports none for the AMS Lite, BamBuddy 1.3.0 does. Once yours does:
 
-1. The BamBuddy entry reloads once, and its entities are unavailable for a few seconds.
+1. The PrintBuddy entry reloads once, and its entities are unavailable for a few seconds.
 2. The unit keeps its device and history, and its entity IDs take its serial.
 3. **Settings → Repairs** lists the renamed IDs for your automations.
 4. Choose **Done** there once they use the new IDs; the list goes with the notice.

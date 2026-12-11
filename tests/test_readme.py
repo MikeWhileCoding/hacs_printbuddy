@@ -51,7 +51,7 @@ def test_the_license_badge_names_the_license_of_the_license_file_and_opens_it():
     granted = (_ROOT / "LICENSE").read_text(encoding="utf-8").split(" License", 1)[0]
     assert granted == "MIT"
     assert (
-        f'<a href="https://github.com/Spegeli/hacs_bambuddy/blob/main/LICENSE">'
+        f'<a href="https://github.com/MikeWhileCoding/hacs_printbuddy/blob/main/LICENSE">'
         f'<img src="https://img.shields.io/badge/license-{granted}-yellow" '
         f'alt="License: {granted}"></a>'
     ) in _README
@@ -72,7 +72,7 @@ def test_the_release_badge_opens_the_release_it_shows():
     [(link, badge)] = re.findall(
         r'<a href="([^"]*)"><img src="(https://img\.shields\.io/github/v/release/[^"]*)"', _README
     )
-    assert link == "https://github.com/Spegeli/hacs_bambuddy/releases/latest"
+    assert link == "https://github.com/MikeWhileCoding/hacs_printbuddy/releases/latest"
     assert "include_prereleases" not in badge
 
 
@@ -96,7 +96,7 @@ def test_the_issue_forms_link_to_sections_of_the_readme():
     links = {
         link
         for form in sorted((_ROOT / ".github" / "ISSUE_TEMPLATE").glob("*.yml"))
-        for link in re.findall(r"github\.com/Spegeli/hacs_bambuddy#([^)\s\"']+)", form.read_text(encoding="utf-8"))
+        for link in re.findall(r"github\.com/MikeWhileCoding/hacs_printbuddy#([^)\s\"']+)", form.read_text(encoding="utf-8"))
     }
     assert {"-troubleshooting", "create-an-api-key"} <= links
     assert sorted(links - sections) == []
@@ -104,44 +104,28 @@ def test_the_issue_forms_link_to_sections_of_the_readme():
 
 def test_the_key_needs_all_three_permissions() -> None:
     """The integration refuses a key lacking Read Status, Control Printer or
-    Manage Maintenance -- also with BamBuddy's authentication off: the README
+    Manage Maintenance -- also with PrintBuddy's authentication off: the README
     says so, and tells what to check first. The read-only advice that must
     not come back: tests/test_documentation.py."""
     assert "**Read Status**, **Control Printer** and **Manage Maintenance**" in _README
     assert "Check that you pasted all of it" in _README
 
 
-_APP = "https://github.com/Spegeli/homeassistant-app-bambuddy"
+_APP = "https://github.com/vmhomelab/printbuddy-ha-addon"
 
 
-def test_the_head_names_the_app() -> None:
-    """No development warning any more: before the first section the README
-    says it is the integration, not the BamBuddy app -- as the app's README
-    says the other way round."""
+def test_the_head_names_the_app_and_the_work_in_progress() -> None:
+    """Before the first section the README says it is the integration, not
+    the PrintBuddy app, and -- while the move from BamBuddy lasts -- that it
+    is work in progress, with the fork it comes from and the checklist."""
     head = _README[: _README.index("## ✨ Features")]
-    assert "[!WARNING]" not in head and "active development" not in head
+    assert "[!WARNING]" in head and "**Work in progress.**" in head
+    assert "https://github.com/Spegeli/hacs_bambuddy" in head and "/blob/main/TODO.md)" in head
     assert "This is the integration, not the app" in head and _APP in head
 
 
-def test_the_head_links_where_people_ask_and_talk() -> None:
-    """Under the badges, one line to the integration's thread in the Home
-    Assistant forum -- the thread the issue chooser sends questions to -- and
-    to its post on r/BambuLab. Ideas and bugs belong to GitHub's forms, so the
-    line names questions and discussion only."""
-    head = _README[: _README.index("## ✨ Features")]
-    chooser = (_ROOT / ".github" / "ISSUE_TEMPLATE" / "config.yml").read_text(encoding="utf-8")
-    forum = re.search(r"name: Questions about this integration\n\s+url: (\S+)", chooser)
-    assert forum
-    start = head.index("💬 Questions and discussion:")
-    line = head[start:].split("\n", 1)[0]
-    assert f'<a href="{forum.group(1)}">Home Assistant forum</a>' in line
-    assert '<a href="https://www.reddit.com/r/BambuLab/comments/1xim2qw/' in line
-    assert line.endswith(">r/BambuLab on Reddit</a>")
-    assert head.index('alt="Home Assistant 2025.5+"') < start < head.index("A custom <a href=")
-
-
 def test_the_app_section_follows_the_requirements() -> None:
-    """Where a reader without a BamBuddy server looks next: the app that runs
+    """Where a reader without a PrintBuddy server looks next: the app that runs
     it inside Home Assistant, and the address to enter for it -- named as the
     app's README names its section on the integration."""
     assert _HEADINGS[_HEADINGS.index("📋 Requirements") + 1] == "🧩 Home Assistant App"
@@ -196,7 +180,7 @@ def test_the_marketplace_comes_before_hacs_and_hacs_folds() -> None:
     assert section.index("### Marketplace (formerly HACS)") < section.index("<details>")
     assert section.index("</details>") < section.index("### Manual installation")
     assert "my.home-assistant.io/redirect/marketplace_repository/" in _README[: _README.index("<details>")]
-    assert "`Spegeli/hacs_bambuddy`" in section and "**Add from link**" in section
+    assert "`MikeWhileCoding/hacs_printbuddy`" in section and "**Add from link**" in section
 
 
 def test_the_first_steps_say_what_the_screen_shows() -> None:
@@ -209,7 +193,7 @@ def test_the_first_steps_say_what_the_screen_shows() -> None:
         assert words in section, words
     assert "**Name and assign**" in _README and "**Skip and finish**" in _README
     removal = _section("🗑️ Removal")
-    assert "**Also uninstall BamBuddy?**" in removal and "`purge_keep_days`" in removal
+    assert "**Also uninstall PrintBuddy?**" in removal and "`purge_keep_days`" in removal
     assert "/blob/main/documentation/glossary.md)" in _section("✨ Features")
 
 
@@ -220,7 +204,7 @@ def test_updates_and_betas_lead_to_the_page() -> None:
     assert "/blob/main/documentation/updating.md)" in section
 
 
-_OWN_IMAGE ="https://raw.githubusercontent.com/Spegeli/hacs_bambuddy/main/"
+_OWN_IMAGE ="https://raw.githubusercontent.com/MikeWhileCoding/hacs_printbuddy/main/"
 
 
 def test_the_readmes_own_images_are_in_the_repository_with_a_text() -> None:

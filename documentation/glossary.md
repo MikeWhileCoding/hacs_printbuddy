@@ -6,7 +6,7 @@ The terms these pages use, in a few words each.
 
 ## Access code
 
-The password BamBuddy uses to reach a printer; Home Assistant does not need it. It changes whenever LAN Only or Developer Mode is switched, and must then be entered again in BamBuddy. More: [Connection check](troubleshooting.md#connection-check).
+The password PrintBuddy uses to reach a printer; Home Assistant does not need it. It changes whenever LAN Only or Developer Mode is switched, and must then be entered again in PrintBuddy. More: [Connection check](troubleshooting.md#connection-check).
 
 ## Airduct
 
@@ -36,17 +36,13 @@ The open four-slot unit of the A series. It has no climate sensor, so no humidit
 
 A fan in the chamber that helps cool the print. The X2D has a left and a right one. More: [Fans](printers.md#fans).
 
-## BamBuddy
-
-A self-hosted command center for Bambu Lab printers, a project of its own. The integration shows what BamBuddy knows and sends commands through it. More: [How it works](how-it-works.md).
-
 ## Bambu Studio
 
 Bambu Lab's slicer. The integration's list of filaments comes from it. More: [Set a filament](ams-and-filament.md#set-a-filament).
 
 ## Developer LAN mode
 
-A printer setting the controls need: without it the printer ignores what BamBuddy passes on. It takes the printer off Bambu's cloud. More: [Printers and controls](troubleshooting.md#printers-and-controls).
+A printer setting the controls need: without it the printer ignores what PrintBuddy passes on. It takes the printer off Bambu's cloud. More: [Printers and controls](troubleshooting.md#printers-and-controls).
 
 ## Exhaust fan
 
@@ -82,7 +78,7 @@ A saved flow calibration for a filament, kept on the printer. If unsure, leave i
 
 ## Live connection
 
-BamBuddy's WebSocket. It reports a printer's change at once, so the integration reads that printer without waiting for the next timed read. More: [What is read when](how-it-works.md#what-is-read-when).
+PrintBuddy's WebSocket. It reports a printer's change at once, so the integration reads that printer without waiting for the next timed read. More: [What is read when](how-it-works.md#what-is-read-when).
 
 ## Open frame
 
@@ -95,6 +91,10 @@ The fan on the print head that cools the printed plastic. Every printer has one.
 ## Print stage
 
 What the printer is doing right now, such as heating the nozzle or changing filament. *Print status* is the broader state of the job. More: [Print status, stage and AMS status](entities.md#print-status-stage-and-ams-status).
+
+## PrintBuddy
+
+A self-hosted dashboard for 3D printers, a fork of BamBuddy and a project of its own. The integration shows what PrintBuddy knows and sends commands through it. More: [How it works](how-it-works.md).
 
 ## PrintTool
 
@@ -110,11 +110,11 @@ A place for one spool in an AMS unit: four in most units, one in an AMS HT, nine
 
 ## Spool inventory
 
-BamBuddy's own list of your spools, with what is left of each and where it is kept. More: [Spool inventory](spool-inventory.md).
+PrintBuddy's own list of your spools, with what is left of each and where it is kept. More: [Spool inventory](spool-inventory.md).
 
 ## Spoolman
 
-A separate spool manager BamBuddy can use instead of its own inventory. While it does, the integration shows no inventory. More: [Not with Spoolman](spool-inventory.md#not-with-spoolman).
+A separate spool manager PrintBuddy can use instead of its own inventory. While it does, the integration shows no inventory. More: [Not with Spoolman](spool-inventory.md#not-with-spoolman).
 
 ## See also
 

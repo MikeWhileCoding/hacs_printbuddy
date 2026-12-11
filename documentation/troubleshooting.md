@@ -10,45 +10,45 @@ Find the words on your screen, then the cause and the fix.
 
 Each heading is the message as the form or the entry shows it.
 
-### BamBuddy does not answer at this address, or cannot be reached
+### PrintBuddy does not answer at this address, or cannot be reached
 
-**Cause:** the address is wrong, or BamBuddy is not running. The form says *does not answer at this address*, the entry *cannot be reached*.
+**Cause:** the address is wrong, or PrintBuddy is not running. The form says *does not answer at this address*, the entry *cannot be reached*.
 
-**Fix:** use the address you open BamBuddy with in your browser, including the port. With the app: the host's address and the port it shows, not `localhost`.
+**Fix:** use the address you open PrintBuddy with in your browser, including the port. With the app: the host's address and the port it shows, not `localhost`.
 
-### BamBuddy … is too old
+### PrintBuddy … is too old
 
 **Cause:** the integration needs BamBuddy 1.2.5.7 or newer.
 
-**Fix:** update BamBuddy, then try again. On the entry, that is **⋮ → Reload**.
+**Fix:** update PrintBuddy, then try again. On the entry, that is **⋮ → Reload**.
 
-### BamBuddy does not accept this API key
+### PrintBuddy does not accept this API key
 
 **Cause:** the key is incomplete or no longer valid.
 
-**Fix:** Check that you pasted all of it. BamBuddy shows a key only once: without it, [create a new one](../README.md#create-an-api-key).
+**Fix:** Check that you pasted all of it. PrintBuddy shows a key only once: without it, [create a new one](../README.md#create-an-api-key).
 
 ### The API key you entered lacks permissions
 
 **Cause:** the form marks the three permissions: the key lacks those marked ✗.
 
-**Fix:** BamBuddy cannot add them. Create a new key with **Read Status**, **Control Printer** and **Manage Maintenance**.
+**Fix:** PrintBuddy cannot add them. Create a new key with **Read Status**, **Control Printer** and **Manage Maintenance**.
 
-### BamBuddy knows this API key, but its owner is deactivated or deleted
+### PrintBuddy knows this API key, but its owner is deactivated or deleted
 
 **Cause:** the user who created the key cannot sign in any more.
 
-**Fix:** sign in to BamBuddy as an active user and create a new key with the three permissions.
+**Fix:** sign in to PrintBuddy as an active user and create a new key with the three permissions.
 
-### BamBuddy does not use https at this address
+### PrintBuddy does not use https at this address
 
-**Cause:** the address starts with `https://`, but BamBuddy answers plain HTTP there.
+**Cause:** the address starts with `https://`, but PrintBuddy answers plain HTTP there.
 
 **Fix:** enter it with `http://`, such as `http://192.168.1.20:8000`.
 
-### BamBuddy's certificate could not be verified
+### PrintBuddy's certificate could not be verified
 
-**Cause:** BamBuddy uses a self-signed certificate, or one Home Assistant does not trust.
+**Cause:** PrintBuddy uses a self-signed certificate, or one Home Assistant does not trust.
 
 **Fix:** for a self-signed certificate, turn off **Verify SSL certificate**.
 
@@ -58,19 +58,19 @@ Each heading is the message as the form or the entry shows it.
 
 **Fix:** remove it. The integration signs in with the API key.
 
-### No BamBuddy answers at this address
+### No PrintBuddy answers at this address
 
-**Cause:** something answers there, but not BamBuddy, or a BamBuddy older than 1.2.5.7.
+**Cause:** something answers there, but not PrintBuddy, or a PrintBuddy older than BamBuddy 1.2.5.7.
 
-**Fix:** check the address and the port, and BamBuddy's version.
+**Fix:** check the address and the port, and PrintBuddy's version.
 
 ### This address answered with an error
 
-**Cause:** a login page, a proxy or another server answers there, not BamBuddy.
+**Cause:** a login page, a proxy or another server answers there, not PrintBuddy.
 
-**Fix:** enter BamBuddy's own address and port, not one behind a login.
+**Fix:** enter PrintBuddy's own address and port, not one behind a login.
 
-### This BamBuddy server is already set up
+### This PrintBuddy server is already set up
 
 **Cause:** an entry for this address exists.
 
@@ -78,11 +78,11 @@ Each heading is the message as the form or the entry shows it.
 
 ### This address already belongs to the entry
 
-**Cause:** in **⋮ → Reconfigure** you entered the address of another BamBuddy entry.
+**Cause:** in **⋮ → Reconfigure** you entered the address of another PrintBuddy entry.
 
 **Fix:** use that entry. To change its printers, choose **Configure** on it.
 
-### Every printer of this BamBuddy server is set up already
+### Every printer of this PrintBuddy server is set up already
 
 **Cause:** another entry holds all of this server's printers. Setup offers a printer in one entry only.
 
@@ -91,28 +91,28 @@ Each heading is the message as the form or the entry shows it.
 ### More on setup
 
 - **The part in brackets** after the entry's message, such as `(GET /updates/version: ClientConnectorDNSError)`, is for a bug report.
-- **You ticked a permission marked ✗?** The key's owner may not do it: give them that right in BamBuddy, or create the key as a user who has it.
+- **You ticked a permission marked ✗?** The key's owner may not do it: give them that right in PrintBuddy, or create the key as a user who has it.
 - **A key that worked and stopped:** [When the key stops working](configuration.md#when-the-key-stops-working).
-- **Two servers:** [A second BamBuddy server](configuration.md#a-second-bambuddy-server).
+- **Two servers:** [A second PrintBuddy server](configuration.md#a-second-printbuddy-server).
 
 ## Printers and controls
 
 ### A button or a temperature does nothing on the printer
 
-**Cause:** the printer's [developer LAN mode](glossary.md#developer-lan-mode) is off. BamBuddy passes a command on without waiting, so it can be accepted and still be ignored. The *Developer mode* entity shows the mode.
+**Cause:** the printer's [developer LAN mode](glossary.md#developer-lan-mode) is off. PrintBuddy passes a command on without waiting, so it can be accepted and still be ignored. The *Developer mode* entity shows the mode.
 
-**Fix:** on the printer's screen, under **Settings → Network** (or **WLAN**), turn on first **LAN Only Mode**, then **Developer Mode**. BamBuddy's wiki shows it: [Enabling Developer Mode](https://wiki.bambuddy.cool/getting-started/#enabling-developer-mode).
+**Fix:** on the printer's screen, under **Settings → Network** (or **WLAN**), turn on first **LAN Only Mode**, then **Developer Mode**. PrintBuddy's wiki shows it: [Enabling Developer Mode](https://wiki.printbuddy.tech/getting-started/#enabling-developer-mode).
 
 - It takes the printer off Bambu's cloud. Bambu Handy and printing through the cloud no longer reach it; printing over your home network does.
-- Its [access code](glossary.md#access-code) changes: enter the new one in BamBuddy.
+- Its [access code](glossary.md#access-code) changes: enter the new one in PrintBuddy.
 
-Check BamBuddy's own printer page too: if it cannot control the printer, neither can Home Assistant.
+Check PrintBuddy's own printer page too: if it cannot control the printer, neither can Home Assistant.
 
-### BamBuddy did not answer in time, or refused the command
+### PrintBuddy did not answer in time, or refused the command
 
-**Cause:** BamBuddy took longer than 10 seconds, or said no. A command that timed out may still reach the printer.
+**Cause:** PrintBuddy took longer than 10 seconds, or said no. A command that timed out may still reach the printer.
 
-**Fix:** watch the printer before you send it again. For a refusal, BamBuddy's text after the colon says why; if BamBuddy's own page cannot do it either, neither can Home Assistant.
+**Fix:** watch the printer before you send it again. For a refusal, PrintBuddy's text after the colon says why; if PrintBuddy's own page cannot do it either, neither can Home Assistant.
 
 ### Everything of a printer is unavailable
 
@@ -120,21 +120,21 @@ Check BamBuddy's own printer page too: if it cannot control the printer, neither
 
 | You see | Cause | Fix |
 |---|---|---|
-| *Print status* `offline` | BamBuddy lost the printer: off, asleep or out of the network | The [Connection check](#connection-check) says which |
-| *Print status* unavailable too | BamBuddy does not answer, or no longer accepts the API key | The BamBuddy server's *Connection* sensor turns off within a minute. For a key, see **Settings → Repairs** |
-| **Settings → Repairs** says *No longer in BamBuddy* | BamBuddy does not list the printer; the card says so too | [The notice](#no-longer-in-bambuddy) |
+| *Print status* `offline` | PrintBuddy lost the printer: off, asleep or out of the network | The [Connection check](#connection-check) says which |
+| *Print status* unavailable too | PrintBuddy does not answer, or no longer accepts the API key | The PrintBuddy server's *Connection* sensor turns off within a minute. For a key, see **Settings → Repairs** |
+| **Settings → Repairs** says *No longer in PrintBuddy* | PrintBuddy does not list the printer; the card says so too | [The notice](#no-longer-in-printbuddy) |
 
 ### A printer has only a few entities, and its name shows no model
 
-**Cause:** BamBuddy has no model stored for it. It detects none for a printer added by hand, and the integration cannot find it out.
+**Cause:** PrintBuddy has no model stored for it. It detects none for a printer added by hand, and the integration cannot find it out.
 
-**Fix:** open the printer in BamBuddy, enter its model and save. Within a minute the device gets the model in its name and the entities that model has.
+**Fix:** open the printer in PrintBuddy, enter its model and save. Within a minute the device gets the model in its name and the entities that model has.
 
 Entities created before keep their entity IDs, which say `printer` in place of the model (`sensor.printer_<serial>_print_status`).
 
 ### No SD card, or No USB drive
 
-**Cause:** the printer has no storage in it. BamBuddy cannot send prints to it, and prints are archived without a thumbnail.
+**Cause:** the printer has no storage in it. PrintBuddy cannot send prints to it, and prints are archived without a thumbnail.
 
 **Fix:** insert a microSD card or a USB drive, whichever the printer takes. See [Head and chips](dashboard-card.md#head-and-chips).
 
@@ -142,13 +142,13 @@ Entities created before keep their entity IDs, which say `printer` in place of t
 
 ### Changes show only seconds later
 
-**Cause:** the integration hears of a printer's changes through BamBuddy's [live connection](glossary.md#live-connection), its WebSocket, and that connection does not open. Meanwhile everything goes on with the 10-second read.
+**Cause:** the integration hears of a printer's changes through PrintBuddy's [live connection](glossary.md#live-connection), its WebSocket, and that connection does not open. Meanwhile everything goes on with the 10-second read.
 
-**Fix:** on the BamBuddy entry, open **Configure → Settings → Live updates**. The page tests the connection:
+**Fix:** on the PrintBuddy entry, open **Configure → Settings → Live updates**. The page tests the connection:
 
-- **`HTTP 404`:** no WebSocket answered at BamBuddy's address. BamBuddy answers 404 when the request reaches it without the WebSocket upgrade. That usually means a proxy in front of it does not pass WebSockets.
-- **`HTTP 403`:** the connection was refused. BamBuddy refuses the socket when its token is missing or not valid, and the token when the API key's owner may not connect. A proxy can refuse either.
-- ***no answer within 10 seconds*:** nothing answered the request in time. Often a proxy holds WebSocket requests, or BamBuddy is busy.
+- **`HTTP 404`:** no WebSocket answered at PrintBuddy's address. PrintBuddy answers 404 when the request reaches it without the WebSocket upgrade. That usually means a proxy in front of it does not pass WebSockets.
+- **`HTTP 403`:** the connection was refused. PrintBuddy refuses the socket when its token is missing or not valid, and the token when the API key's owner may not connect. A proxy can refuse either.
+- ***no answer within 10 seconds*:** nothing answered the request in time. Often a proxy holds WebSocket requests, or PrintBuddy is busy.
 - **Any other text** says what failed.
 
 Behind a proxy that will not pass WebSockets, turn **Use live updates** off there: the integration then stops trying.
@@ -182,15 +182,15 @@ The entry's diagnostics (**⋮ → Download diagnostics**) show the same under `
 
 ### A card says the printer is no longer available
 
-**Cause:** the card remembers the printer's device, and deleting the BamBuddy entry deletes its devices. A new setup creates new ones.
+**Cause:** the card remembers the printer's device, and deleting the PrintBuddy entry deletes its devices. A new setup creates new ones.
 
 **Fix:** open the card's settings and choose the printer again.
 
-To change the BamBuddy server's address or key, use **⋮ → Reconfigure** on the entry instead. It keeps the devices and cards of the printers found at the new address.
+To change the PrintBuddy server's address or key, use **⋮ → Reconfigure** on the entry instead. It keeps the devices and cards of the printers found at the new address.
 
 ## Connection check
 
-BamBuddy checks its ports and its connection to the printer, and the card says what is wrong and what to do. It sends the printer no command.
+PrintBuddy checks its ports and its connection to the printer, and the card says what is wrong and what to do. It sends the printer no command.
 
 **Start it:** with **Check connection** in the card's ⋮ menu, or on the offline view. As an action: [`bambuddy.run_diagnostic`](actions.md#bambuddyrun_diagnostic). It usually takes a few seconds, at most half a minute.
 
@@ -199,19 +199,19 @@ BamBuddy checks its ports and its connection to the printer, and the card says w
 | Check | `id` | A failure means | What to do |
 |---|---|---|---|
 | Control (port 8883) | `port_mqtt` | The printer cannot be reached | Is it on, and at the same IP address? Is a firewall blocking the port? |
-| File transfer (port 990) | `port_ftps` | BamBuddy cannot send prints | Unblock port 990. If the port is open but the service hangs, restart the printer |
-| Camera (port shown) | `port_rtsps` | No live view. Printing still works | Check that nothing blocks the port: 6000 on the A1 mini, A1, A2L, P1P and P1S, else 322; the row names the one BamBuddy checks. More: [The camera shows nothing](#the-camera-shows-nothing) |
+| File transfer (port 990) | `port_ftps` | PrintBuddy cannot send prints | Unblock port 990. If the port is open but the service hangs, restart the printer |
+| Camera (port shown) | `port_rtsps` | No live view. Printing still works | Check that nothing blocks the port: 6000 on the A1 mini, A1, A2L, P1P and P1S, else 322; the row names the one PrintBuddy checks. More: [The camera shows nothing](#the-camera-shows-nothing) |
 | macOS: local network | `macos_local_network` | macOS silently blocks the connection | See below |
-| Container network | `network_mode` | BamBuddy runs on a bridge network | Printer discovery needs host networking (`network_mode: host`) |
-| Subnet | `subnet` | Printer and BamBuddy are on different subnets | This works only with routing between them |
+| Container network | `network_mode` | PrintBuddy runs on a bridge network | Printer discovery needs host networking (`network_mode: host`) |
+| Subnet | `subnet` | Printer and PrintBuddy are on different subnets | This works only with routing between them |
 | Files on external storage | `external_storage` | Prints cannot be sent, or lose their thumbnail | See below |
-| Credentials | `mqtt_auth` | Reachable, but not connected | Read the access code on the printer's screen and enter it again in BamBuddy |
+| Credentials | `mqtt_auth` | Reachable, but not connected | Read the access code on the printer's screen and enter it again in PrintBuddy |
 | Developer mode (LAN) | `developer_mode` | The printer takes no commands | [Turn on developer LAN mode](#a-button-or-a-temperature-does-nothing-on-the-printer) |
-| Status reports | `printer_publishing` | Connected, but the printer reports nothing | Usually the serial number in BamBuddy is mistyped. Case matters |
+| Status reports | `printer_publishing` | Connected, but the printer reports nothing | Usually the serial number in PrintBuddy is mistyped. Case matters |
 
 **Credentials:** the [access code](glossary.md#access-code) changes whenever LAN Only or Developer Mode is switched. A refusal can also mean a wrong serial number.
 
-**macOS:** run BamBuddy's update script (`install/update_macos.sh`) and restart BamBuddy. Where the check asks for it, allow BamBuddy's Python under System Settings → Privacy & Security → Local Network.
+**macOS:** run PrintBuddy's update script (`install/update_macos.sh`) and restart PrintBuddy. Where the check asks for it, allow PrintBuddy's Python under System Settings → Privacy & Security → Local Network.
 
 **Files on external storage:**
 
@@ -219,36 +219,36 @@ BamBuddy checks its ports and its connection to the printer, and the card says w
 |---|---|
 | No SD card or USB drive | Insert one: prints cannot be sent without it |
 | Off on the printer | Turn on *Store sent files on external storage*, in the printer's print settings or the slicer's Device tab. Without it archives get no thumbnail |
-| The last print sat in internal storage | Start prints from BamBuddy, or use *Send* with *External* in the slicer |
-| The last print came from the printer's own storage | Start prints from BamBuddy or the slicer |
+| The last print sat in internal storage | Start prints from PrintBuddy, or use *Send* with *External* in the slicer |
+| The last print came from the printer's own storage | Start prints from PrintBuddy or the slicer |
 | Cannot be set on the P1 | Nothing to do |
 
 ## Repairs notices
 
 The integration raises three notices under **Settings → Repairs**. A refused key has its own: [When the key stops working](configuration.md#when-the-key-stops-working).
 
-### No longer in BamBuddy
+### No longer in PrintBuddy
 
-**Cause:** the BamBuddy server no longer lists the printer. Most likely it was removed there.
+**Cause:** the PrintBuddy server no longer lists the printer. Most likely it was removed there.
 
 **Fix:**
 
-- If you no longer need it here, choose **Remove printer**. The printer, its AMS units and smart plugs and their entities leave Home Assistant; nothing changes in BamBuddy.
-- If BamBuddy lists it again, close the notice: the printer comes back by itself within a minute.
+- If you no longer need it here, choose **Remove printer**. The printer, its AMS units and smart plugs and their entities leave Home Assistant; nothing changes in PrintBuddy.
+- If PrintBuddy lists it again, close the notice: the printer comes back by itself within a minute.
 
 More: [Add and remove printers](configuration.md#add-and-remove-printers).
 
-### Names come from BamBuddy
+### Names come from PrintBuddy
 
-**Cause:** you renamed a printer or an AMS unit in Home Assistant. Those names come from BamBuddy, so they went back.
+**Cause:** you renamed a printer or an AMS unit in Home Assistant. Those names come from PrintBuddy, so they went back.
 
-**Fix:** rename it in BamBuddy: Home Assistant follows within a minute. See [Names](entities.md#names).
+**Fix:** rename it in PrintBuddy: Home Assistant follows within a minute. See [Names](entities.md#names).
 
 ### AMS entity IDs renamed
 
-**Cause:** BamBuddy now reports an AMS serial number it did not report before. The unit keeps its device, entities and history, and its entity IDs carry the serial.
+**Cause:** PrintBuddy now reports an AMS serial number it did not report before. The unit keeps its device, entities and history, and its entity IDs carry the serial.
 
-**Fix:** update the automations, scripts and dashboards that use the old IDs; the notice lists them. The BamBuddy card finds the units by itself.
+**Fix:** update the automations, scripts and dashboards that use the old IDs; the notice lists them. The PrintBuddy card finds the units by itself.
 
 Then choose **Done**: the list goes with the notice. IDs you changed yourself stay.
 
@@ -285,33 +285,33 @@ More: [When a unit is replaced or moved](ams-and-filament.md#when-a-unit-is-repl
 
 ## Known limitations
 
-### What comes from BamBuddy
+### What comes from PrintBuddy
 
-- **Through BamBuddy only.** The integration shows what BamBuddy knows; if BamBuddy loses a printer, so does Home Assistant. Commands go to BamBuddy, which passes them to the printer without waiting.
-- **What BamBuddy cannot do, neither can the integration:** start a print, change the plate type, send raw G-code; before BamBuddy 1.3.0 also load from an AMS HT.
+- **Through PrintBuddy only.** The integration shows what PrintBuddy knows; if PrintBuddy loses a printer, so does Home Assistant. Commands go to PrintBuddy, which passes them to the printer without waiting.
+- **What PrintBuddy cannot do, neither can the integration:** start a print, change the plate type, send raw G-code; before BamBuddy 1.3.0 also load from an AMS HT.
 - **No soft limits on moves.** The printer's firmware does not stop them at its build volume: [`bambuddy.move_axis`](actions.md#bambuddymove_axis).
-- **[Filament Track Switch](glossary.md#filament-track-switch):** a load from an AMS slot must name the nozzle to feed, which `bambuddy.load_filament` and the card do not ask. Load it on the printer or in BamBuddy. The external spools load.
-- **Firmware and BamBuddy updates** are shown, not installed.
-- **Live updates need BamBuddy's WebSocket.** A reverse proxy in front of BamBuddy must pass WebSockets on the address you gave; without them the status is up to 10 seconds old. **Configure → Settings → Live updates** tests it. Some values the live connection does not report on their own: [What is not pushed](how-it-works.md#what-is-not-pushed).
+- **[Filament Track Switch](glossary.md#filament-track-switch):** a load from an AMS slot must name the nozzle to feed, which `bambuddy.load_filament` and the card do not ask. Load it on the printer or in PrintBuddy. The external spools load.
+- **Firmware and PrintBuddy updates** are shown, not installed.
+- **Live updates need PrintBuddy's WebSocket.** A reverse proxy in front of PrintBuddy must pass WebSockets on the address you gave; without them the status is up to 10 seconds old. **Configure → Settings → Live updates** tests it. Some values the live connection does not report on their own: [What is not pushed](how-it-works.md#what-is-not-pushed).
 
-### Until BamBuddy reports it
+### Until PrintBuddy reports it
 
-- **AMS Lite without its serial number:** BamBuddy 1.2.5.7 does not report it ([maziggy/bambuddy#3348](https://github.com/maziggy/bambuddy/issues/3348); BamBuddy 1.3.0 does). Until yours does, the AMS Lite's entity IDs carry the printer's serial number and the unit's letter (`sensor.ams_lite_0309da000000002_a_slot_1`). Once BamBuddy reports it, they are renamed once and **Settings → Repairs** lists them: see [AMS units](entities.md#ams-units). A unit BamBuddy reports with the serial "N/A" is treated the same way, until BamBuddy reports its real serial.
+- **AMS Lite without its serial number:** BamBuddy 1.2.5.7 does not report it ([maziggy/bambuddy#3348](https://github.com/maziggy/bambuddy/issues/3348); BamBuddy 1.3.0 does). Until yours does, the AMS Lite's entity IDs carry the printer's serial number and the unit's letter (`sensor.ams_lite_0309da000000002_a_slot_1`). Once PrintBuddy reports it, they are renamed once and **Settings → Repairs** lists them: see [AMS units](entities.md#ams-units). A unit PrintBuddy reports with the serial "N/A" is treated the same way, until PrintBuddy reports its real serial.
 - **The H3C, part of it:** it needs BamBuddy 1.3.1. Loading from an external input is not there yet: load at the printer. The 2.85 mm TPU tool is loaded at the printer through its slot's bypass feed.
-- **H3C: the AMS 3H's spools under External 1–9:** the printer itself says the AMS 3H is not connected and lists its spools under the external inputs. BamBuddy and Home Assistant show what it reports. Check the AMS 3H's cable and restart the printer.
-- **Chamber of the H2D Pro and the X1E with BamBuddy 1.2.5.7:** it reports no chamber temperature or heater for an H2D Pro, and no chamber heater for an X1E ([maziggy/bambuddy#3335](https://github.com/maziggy/bambuddy/issues/3335); BamBuddy 1.3.0 does). Until yours does, the H2D Pro has no *Chamber temperature*, and neither has a *Chamber target temperature*. Once BamBuddy reports them, the BamBuddy entry reloads once by itself and the entities come.
+- **H3C: the AMS 3H's spools under External 1–9:** the printer itself says the AMS 3H is not connected and lists its spools under the external inputs. PrintBuddy and Home Assistant show what it reports. Check the AMS 3H's cable and restart the printer.
+- **Chamber of the H2D Pro and the X1E with BamBuddy 1.2.5.7:** it reports no chamber temperature or heater for an H2D Pro, and no chamber heater for an X1E ([maziggy/bambuddy#3335](https://github.com/maziggy/bambuddy/issues/3335); BamBuddy 1.3.0 does). Until yours does, the H2D Pro has no *Chamber temperature*, and neither has a *Chamber target temperature*. Once PrintBuddy reports them, the PrintBuddy entry reloads once by itself and the entities come.
 
 ### In Home Assistant
 
-- **Printer names come from BamBuddy:** rename a printer or AMS unit there. A name given in Home Assistant goes back within a minute: [Names](entities.md#names).
+- **Printer names come from PrintBuddy:** rename a printer or AMS unit there. A name given in Home Assistant goes back within a minute: [Names](entities.md#names).
 - **Cast** does not show the dashboard card: Home Assistant Cast loads no integration's own modules.
-- **No icon before Home Assistant 2026.3:** older versions take an integration's icon only from Home Assistant's brands repository, which has none for BamBuddy. From 2026.3 on, the integration brings its own.
+- **No icon before Home Assistant 2026.3:** older versions take an integration's icon only from Home Assistant's brands repository, which has none for PrintBuddy. From 2026.3 on, the integration brings its own.
 
 ## Debug logging
 
 A debug log shows what the integration is doing. Turn it on in one of two ways:
 
-- **For one problem:** on the BamBuddy integration page choose **⋮ → Enable debug logging**, reproduce the problem, then disable it. The log downloads.
+- **For one problem:** on the PrintBuddy integration page choose **⋮ → Enable debug logging**, reproduce the problem, then disable it. The log downloads.
 - **From the start:** add this to `configuration.yaml`, restart and reproduce:
 
 ```yaml
@@ -326,9 +326,9 @@ For a card problem, also open the browser's developer tools (F12), reload the pa
 
 ## Report a bug
 
-[Open a bug report](https://github.com/Spegeli/hacs_bambuddy/issues/new?template=bug_report.yml) and add the diagnostics:
+[Open a bug report](https://github.com/MikeWhileCoding/hacs_printbuddy/issues/new?template=bug_report.yml) and add the diagnostics:
 
-1. On the BamBuddy entry, choose **⋮ → Download diagnostics**.
+1. On the PrintBuddy entry, choose **⋮ → Download diagnostics**.
 2. Add the file to the report. Use the entry's, not a device's: Home Assistant names a device's file after the device, serial number included.
 
 What they leave out: [Privacy](how-it-works.md#privacy).

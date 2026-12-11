@@ -8,7 +8,7 @@ Five examples to paste, and how to write triggers that fire only when they shoul
 
 1. Go to **Settings → Automations & scenes → Create automation → ⋮ → Edit in YAML**.
 2. Paste an example.
-3. Put in your entity IDs. Your printer's device under **Settings → Devices & services → BamBuddy** lists them; the forms are in [Entity IDs](entities.md#entity-ids).
+3. Put in your entity IDs. Your printer's device under **Settings → Devices & services → PrintBuddy** lists them; the forms are in [Entity IDs](entities.md#entity-ids).
 4. Put in your phone's notify action, `notify.mobile_app_<your phone>`, where the examples say `notify.mobile_app_your_phone`.
 
 Every example works from Home Assistant 2025.5 on.
@@ -20,7 +20,7 @@ Every example works from Home Assistant 2025.5 on.
 A push message with the job's name when a print finishes or fails. A print you stop yourself counts as failed.
 
 ```yaml
-alias: BamBuddy print finished or failed
+alias: PrintBuddy print finished or failed
 triggers:
   - trigger: state
     entity_id: sensor.x1c_00m00a000000001_print_status
@@ -40,7 +40,7 @@ actions:
 A push message with the text of the printer's [HMS](glossary.md#hms) messages whenever there are more than before. `severity` tells an `error` from a `warning` or a `notice`.
 
 ```yaml
-alias: BamBuddy HMS message
+alias: PrintBuddy HMS message
 triggers:
   - trigger: state
     entity_id: sensor.x1c_00m00a000000001_hms_errors
@@ -66,7 +66,7 @@ actions:
 The light comes on when a print starts and goes off when it ends: finished, failed or stopped. The trigger's `id` is the second half of the action's name.
 
 ```yaml
-alias: BamBuddy chamber light while printing
+alias: PrintBuddy chamber light while printing
 triggers:
   # The light comes on when a print starts ...
   - trigger: state
@@ -95,7 +95,7 @@ On an A1, A1 mini, A2L or P1P the light is `light.<model>_<serial>_light` (they 
 A push message when an AMS unit's humidity has stayed above 40 % for an hour. The message reads the humidity as it is then, and the unit's device name says which unit it is. List several humidity sensors under `entity_id` for several units.
 
 ```yaml
-alias: BamBuddy wet AMS
+alias: PrintBuddy wet AMS
 triggers:
   - trigger: numeric_state
     entity_id: sensor.ams_2_pro_19c06a000000001_humidity
@@ -112,10 +112,10 @@ actions:
 
 ## Lost printer
 
-A push message when the print status has been `offline` for three minutes after `printing` or `paused`: the printer lost its power or its Wi-Fi, or BamBuddy lost it. The three minutes ignore a short drop.
+A push message when the print status has been `offline` for three minutes after `printing` or `paused`: the printer lost its power or its Wi-Fi, or PrintBuddy lost it. The three minutes ignore a short drop.
 
 ```yaml
-alias: BamBuddy printer lost during a print
+alias: PrintBuddy printer lost during a print
 triggers:
   - trigger: state
     entity_id: sensor.x1c_00m00a000000001_print_status
@@ -130,7 +130,7 @@ actions:
       message: "{{ device_attr(trigger.entity_id, 'name') }} went offline during a print."
 ```
 
-**What could go wrong:** if BamBuddy itself stops answering, every entity of the printer turns `unavailable`, not `offline`. Write `to: [offline, unavailable]` to hear of that too. Turning the printer off after a finished print, by hand or with the switch-off after the print, sends nothing: only a status that comes from a running print counts.
+**What could go wrong:** if PrintBuddy itself stops answering, every entity of the printer turns `unavailable`, not `offline`. Write `to: [offline, unavailable]` to hear of that too. Turning the printer off after a finished print, by hand or with the switch-off after the print, sends nothing: only a status that comes from a running print counts.
 
 ## Triggers that do not misfire
 

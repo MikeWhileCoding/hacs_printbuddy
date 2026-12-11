@@ -18,7 +18,7 @@ An action that cannot run says why, and sends nothing.
 | The AMS changes filament | Moving, loading, slot tools, `assign_spool`, `start_drying` | `unassign_spool`, the reads |
 | No print running or paused | `get_print_objects`, `skip_objects` | Nothing |
 
-- Moving, homing and extruding refuse during a print because BamBuddy would put them into the print.
+- Moving, homing and extruding refuse during a print because PrintBuddy would put them into the print.
 - Loading and unloading work in a pause for a color change by hand.
 - For moving, loading and the slot tools a job that is preparing counts as running; its objects can be read and skipped only once it prints.
 
@@ -50,7 +50,7 @@ The actions' fields are in °C, whatever unit Home Assistant uses: `temperature`
 | `bambuddy.get_print_objects` | `device_id` | Lists the running print's objects; a response only |
 | `bambuddy.skip_objects` | `device_id`, `objects` | Leaves objects out of the rest of the print |
 | `bambuddy.answer_hms` | `device_id`, `code`, `action` | Answers an HMS message as the printer's screen would |
-| `bambuddy.run_diagnostic` | `device_id` | Checks BamBuddy's connection to the printer; a response only |
+| `bambuddy.run_diagnostic` | `device_id` | Checks PrintBuddy's connection to the printer; a response only |
 | `bambuddy.mark_maintenance_done` | `device_id`, `task_id` | Marks a maintenance task done |
 
 - `device_id` is the printer's device, or the AMS unit's for the drying actions.
@@ -74,7 +74,7 @@ Moves the toolhead (X, Y; on the A1, the A1 mini and the A2L, Y moves the bed) o
 - `axis`: `x`, `y` or `z`.
 - `distance`: in mm, −200 to 200, not 0. Negative moves the other way.
 
-Home first, so the printer knows where it is. Moves over BamBuddy are G-code: the printer's firmware does not limit them to its build volume. Move in small steps near the ends of an axis.
+Home first, so the printer knows where it is. Moves over PrintBuddy are G-code: the printer's firmware does not limit them to its build volume. Move in small steps near the ends of an axis.
 
 ### `bambuddy.home_axes`
 
@@ -97,10 +97,10 @@ Loads the filament of a slot or an external spool.
 Refused:
 
 - For an empty slot.
-- From an AMS HT with BamBuddy before 1.3.0: only 1.3.0 and newer load from it.
+- From an AMS HT before BamBuddy 1.3.0: only BamBuddy 1.3.0 and newer load from it.
 - From an H3C's external input: BamBuddy 1.3.1 does not load from them, and passes on its own refusal.
 - For the AMS 3H slot or the external input that feeds the H3C's 2.85 mm TPU tool: load that at the printer through the bypass feed (*Load External*).
-- From an AMS slot on a printer with the [Filament Track Switch](glossary.md#filament-track-switch): such a load must name the nozzle, which this action does not ask. Load it on the printer or in BamBuddy. The external spools load.
+- From an AMS slot on a printer with the [Filament Track Switch](glossary.md#filament-track-switch): such a load must name the nozzle, which this action does not ask. Load it on the printer or in PrintBuddy. The external spools load.
 
 ### `bambuddy.unload_filament`
 
@@ -158,19 +158,19 @@ Clears the slot's material and color, as Reset on the printer's screen. A spool 
 
 Lets the AMS read the spool's chip again, for a Bambu Lab spool it did not recognize. It takes an AMS slot sensor: the external spools have no reader.
 
-It works only while no filament is loaded, which is BamBuddy's rule. Refused for a slot without a spool.
+It works only while no filament is loaded, which is PrintBuddy's rule. Refused for a slot without a spool.
 
 ## Spool inventory
 
-Spools come from BamBuddy's own inventory: [Spool inventory](spool-inventory.md). None of these work while Spoolman keeps the spools: [Not with Spoolman](spool-inventory.md#not-with-spoolman).
+Spools come from PrintBuddy's own inventory: [Spool inventory](spool-inventory.md). None of these work while Spoolman keeps the spools: [Not with Spoolman](spool-inventory.md#not-with-spoolman).
 
 ### `bambuddy.assign_spool`
 
-Assigns a spool to the slot. BamBuddy then sets the slot from it: material, color, profile, K. A spool assigned elsewhere moves.
+Assigns a spool to the slot. PrintBuddy then sets the slot from it: material, color, profile, K. A spool assigned elsewhere moves.
 
 The slot a running print feeds is set anew mid-print.
 
-- `spool_id`: the spool's number in BamBuddy's inventory.
+- `spool_id`: the spool's number in PrintBuddy's inventory.
 
 Needs a key with **Manage Inventory**. Refused:
 
@@ -179,7 +179,7 @@ Needs a key with **Manage Inventory**. Refused:
 - For a Bambu Lab spool whose chip links it to another slot.
 - For a spool in a slot of another printer with a job under way (preparing, printing or paused).
 - For a spool that does not fit the slot, as Bambu Studio says.
-- For a spool BamBuddy has archived or does not have.
+- For a spool PrintBuddy has archived or does not have.
 
 ### `bambuddy.unassign_spool`
 
@@ -201,7 +201,7 @@ Each spool has its `id`, `name`, `brand`, `material`, `color_name`, `remaining_g
 | Field | What it holds |
 |---|---|
 | `place` | `{"this_slot": true}`, the slot it sits in, or `null` |
-| `also` | Further slots BamBuddy holds it in |
+| `also` | Further slots PrintBuddy holds it in |
 | `type` | The slot type its material counts as, such as PLA for PLA+ |
 | `fits` | `null` if it can go here, else the reason below |
 | `printing` | The printer's name, with `fits` `printing` |
@@ -220,7 +220,7 @@ A `place` that is another slot has `printer_id`, `printer_name`, `ams_id`, `tray
 
 ### `bambuddy.start_drying`
 
-Dries an AMS 2 Pro's, AMS HT's or AMS 3H's filament. The AMS 3H dries its drying zone, and the action names the zone's filament, so BamBuddy cools it down to suit.
+Dries an AMS 2 Pro's, AMS HT's or AMS 3H's filament. The AMS 3H dries its drying zone, and the action names the zone's filament, so PrintBuddy cools it down to suit.
 
 - `device_id`: the AMS unit.
 - `temperature`: 45 to 85 °C; an AMS 2 Pro reaches at most 65 °C.
@@ -232,8 +232,8 @@ Refused:
 - On a printer that starts drying only from its own screen, or whose firmware cannot: [Drying from Home Assistant](printers.md#drying-from-home-assistant).
 - While the unit dries already, or the printer changes filament.
 - While the printer prints, where its firmware cannot do both.
-- For a countdown that stands still: stop the drying on the printer or in BamBuddy, then start it again.
-- For the printer's other reasons, such as its power supply or filament left at the outlet: BamBuddy's text says which.
+- For a countdown that stands still: stop the drying on the printer or in PrintBuddy, then start it again.
+- For the printer's other reasons, such as its power supply or filament left at the outlet: PrintBuddy's text says which.
 
 More: [Dry filament](ams-and-filament.md#dry-filament).
 
@@ -241,7 +241,7 @@ More: [Dry filament](ams-and-filament.md#dry-filament).
 
 Stops drying. `device_id` is the AMS unit.
 
-Refused while the unit does not dry. Refused too where BamBuddy reports that the printer dried from its own screen only: stop it there.
+Refused while the unit does not dry. Refused too where PrintBuddy reports that the printer dried from its own screen only: stop it there.
 
 ## The running print
 
@@ -264,13 +264,13 @@ Answers an [HMS](glossary.md#hms) message as the printer's screen would.
 - `code`: the message's code, from the *HMS errors* sensor's `errors`.
 - `action`: an answer that message lists in `actions`, such as `RESUME_PRINTING_PROBELM_SOLVED` (Bambu's spelling) once the filament is loaded.
 
-Refused for a message the printer does not report now, and for an answer it does not offer. Refused too when the printer does not take the answer: check that it is still connected to BamBuddy, then try again. Some answers work only on the printer's own screen: Home Assistant cannot send them. More: [HMS messages](dashboard-card.md#hms-messages).
+Refused for a message the printer does not report now, and for an answer it does not offer. Refused too when the printer does not take the answer: check that it is still connected to PrintBuddy, then try again. Some answers work only on the printer's own screen: Home Assistant cannot send them. More: [HMS messages](dashboard-card.md#hms-messages).
 
 ## Connection and maintenance
 
 ### `bambuddy.run_diagnostic`
 
-Returns BamBuddy's check of the connection to the printer: its ports, access code, developer mode and status reports. It works while the printer is offline. It sends the printer no command, and takes up to half a minute.
+Returns PrintBuddy's check of the connection to the printer: its ports, access code, developer mode and status reports. It works while the printer is offline. It sends the printer no command, and takes up to half a minute.
 
 | Field | What it holds |
 |---|---|
@@ -281,11 +281,11 @@ What each check means: [Connection check](troubleshooting.md#connection-check).
 
 ### `bambuddy.mark_maintenance_done`
 
-Marks a task done in BamBuddy: its count starts over. It works while the printer is offline.
+Marks a task done in PrintBuddy: its count starts over. It works while the printer is offline.
 
 - `task_id`: an `id` from the *Maintenance* sensor's `tasks`.
 
-Refused for a task BamBuddy does not list for that printer.
+Refused for a task PrintBuddy does not list for that printer.
 
 ## See also
 

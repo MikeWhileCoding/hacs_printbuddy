@@ -1,6 +1,6 @@
 # Dashboard card
 
-Add the BamBuddy printer card to a dashboard, and see what each part of it shows and does.
+Add the PrintBuddy printer card to a dashboard, and see what each part of it shows and does.
 
 [← Documentation](README.md)
 
@@ -14,14 +14,14 @@ The integration brings its own card: one per printer, with its status, camera, t
 ## Add the card
 
 1. Open a dashboard, choose **Edit dashboard** (✏️), then **Add card**. On a dashboard Home Assistant fills automatically, it may first ask you to take control.
-2. Switch to **By card**, search for **BamBuddy** and choose **BamBuddy printer**.
+2. Switch to **By card**, search for **PrintBuddy** and choose **PrintBuddy printer**.
 3. Check the printer: the editor starts with one already chosen, so pick the one you want.
 
 The other options can stay as they are. The groups **General**, **Status**, **Control** and **Filament** below the printer hold what you can change; see [Options](#options).
 
 ## Head and chips
 
-The head shows the printer's name in BamBuddy, its model, nozzle and print hours (on the H3C no nozzle: **Printer information** lists its nine PrintTools), and a button for the light.
+The head shows the printer's name in PrintBuddy, its model, nozzle and print hours (on the H3C no nozzle: **Printer information** lists its nine PrintTools), and a button for the light.
 
 The ⋮ menu holds **Printer information**, **Maintenance**, **Refresh status** and **Check connection**. For admins it also holds **Open device page**.
 
@@ -42,7 +42,7 @@ A tap on a chip opens more: its dialog, its sensor, or the Filament tab for **Dr
 
 ### No SD card or USB drive
 
-Without one, BamBuddy cannot send prints to the printer, and prints are archived without a thumbnail. Insert a microSD card, or a USB drive on the printers that use one; [Printers](printers.md#hardware-at-a-glance) says which.
+Without one, PrintBuddy cannot send prints to the printer, and prints are archived without a thumbnail. Insert a microSD card, or a USB drive on the printers that use one; [Printers](printers.md#hardware-at-a-glance) says which.
 
 ## Status
 
@@ -70,7 +70,7 @@ On a printer with an airduct, the chamber's tile also says whether it is ventila
 
 ### The plate
 
-After a print, BamBuddy's queue waits for an empty plate. The card then says so: take the print off the plate and tap **Plate cleared**. BamBuddy starts the next queued print only after that.
+After a print, PrintBuddy's queue waits for an empty plate. The card then says so: take the print off the plate and tap **Plate cleared**. PrintBuddy starts the next queued print only after that.
 
 ### Skip objects
 
@@ -119,7 +119,7 @@ The arrows do not stop at the edges of the build space: a large step can hit the
 The Filament tab has pages of its own:
 
 - [AMS and filament](ams-and-filament.md): units and slots, loading, setting a filament, K profiles, drying, backup, the external spool.
-- [Spool inventory](spool-inventory.md): the spools BamBuddy keeps, assigning them, scanning a label.
+- [Spool inventory](spool-inventory.md): the spools PrintBuddy keeps, assigning them, scanning a label.
 
 ## Camera
 
@@ -138,7 +138,7 @@ The live view uses bandwidth while it runs. With `tap` it stops when you leave t
 
 The rate is the entity *Camera frame rate*, from 5 up in steps of 5, the most unless set. It is a Home Assistant setting for that printer, on every dashboard and phone. [Printers](printers.md#camera) says what each model gives.
 
-BamBuddy shares one connection to a printer's own camera among everyone watching, at the rate the first of them asked. While someone else watches (BamBuddy's own page asks for 8 or 15), you get that rate, and the next start of the live view asks again.
+PrintBuddy shares one connection to a printer's own camera among everyone watching, at the rate the first of them asked. While someone else watches (PrintBuddy's own page asks for 8 or 15), you get that rate, and the next start of the live view asks again.
 
 ## HMS messages
 
@@ -146,7 +146,7 @@ HMS is the printer's own warning system ([HMS in the Glossary](glossary.md#hms))
 
 A line below the chips names the worst message while it is an error, or while a print is paused or failed. It shows whichever chips you chose; a tap opens the dialog.
 
-The dialog lists each message with its code; below them, one link opens Bambu Lab's HMS wiki. The text is BamBuddy's, in English.
+The dialog lists each message with its code; below them, one link opens Bambu Lab's HMS wiki. The text is PrintBuddy's, in English.
 
 **Answers:** a message offers the answers the printer's screen offers for it, such as resume, retry, ignore or stop. Stopping asks first. Some answers only steer Bambu's own screen and work only there, so the card leaves them out.
 
@@ -157,23 +157,23 @@ The dialog lists each message with its code; below them, one link opens Bambu La
 ⋮ → **Maintenance** lists the printer's tasks with what is due. To see them at a glance, add the chip `maintenance` to `header_chips`.
 
 - **Mark a task done:** tap **Done** in its row and confirm there. The count starts over.
-- **Set up tasks and intervals:** in BamBuddy.
-- **Tasks never marked done:** BamBuddy counts them from 0 hours, so a printer with print hours shows them overdue. Mark what you have done already.
+- **Set up tasks and intervals:** in PrintBuddy.
+- **Tasks never marked done:** PrintBuddy counts them from 0 hours, so a printer with print hours shows them overdue. Mark what you have done already.
 
-The sensor *Maintenance* reads *OK*, *Due soon* or *Overdue*, and lists the tasks in its attribute `tasks`, with the counts in `due_count` and `due_soon_count`. It is read every 10 minutes and after a print. A read can write to BamBuddy's database: BamBuddy adds missing default tasks.
+The sensor *Maintenance* reads *OK*, *Due soon* or *Overdue*, and lists the tasks in its attribute `tasks`, with the counts in `due_count` and `due_soon_count`. It is read every 10 minutes and after a print. A read can write to PrintBuddy's database: PrintBuddy adds missing default tasks.
 
 ## Offline
 
-While the printer is offline, or BamBuddy gives no data, every tab says so with the printer's picture. While only the printer is offline, the Power section keeps its plugs.
+While the printer is offline, or PrintBuddy gives no data, every tab says so with the printer's picture. While only the printer is offline, the Power section keeps its plugs.
 
 | The card says | Meaning | What you can do |
 |---|---|---|
-| The printer is offline. | BamBuddy has no connection to it | **Check connection** |
-| No data from BamBuddy. | BamBuddy does not answer, or asks for a new key | Check BamBuddy, and **Settings → Devices & services** |
-| BamBuddy no longer lists this printer. | It is gone from BamBuddy | Remove it under **Settings → Repairs**, or list it again |
+| The printer is offline. | PrintBuddy has no connection to it | **Check connection** |
+| No data from PrintBuddy. | PrintBuddy does not answer, or asks for a new key | Check PrintBuddy, and **Settings → Devices & services** |
+| PrintBuddy no longer lists this printer. | It is gone from PrintBuddy | Remove it under **Settings → Repairs**, or list it again |
 | The printer is off: its plug … is turned off. | Its smart plug cut the power | **Turn on the printer** |
-| Printer starting … | The plug went on; the card counts for up to three minutes | Wait: BamBuddy usually connects after about a minute |
-| The plug delivers power …, but BamBuddy cannot reach the printer. | The plug is on, the printer is not back | **Check connection**, **Turn off the plug** |
+| Printer starting … | The plug went on; the card counts for up to three minutes | Wait: PrintBuddy usually connects after about a minute |
+| The plug delivers power …, but PrintBuddy cannot reach the printer. | The plug is on, the printer is not back | **Check connection**, **Turn off the plug** |
 | The plug shows 0 W | Nothing draws power | Check the printer's own power switch |
 
 **Check connection** and each of its results: [Connection check](troubleshooting.md#connection-check).
@@ -202,7 +202,7 @@ A locked control says why beside it. All of them wait while the printer is offli
 | **Extrude**, **Retract** | The nozzle is below 170 °C | To extrude, heat the nozzle to at least 170 °C under Heating (*Heating and ventilation* on a printer that ventilates). |
 | **Load**, **Unload** | A print runs (a paused print allows them) | Pause the print to change the filament. |
 | **Load**, **Unload**, the slot's ✏️ | A filament change runs | Wait until the filament change is done. |
-| **Load** on an AMS HT | BamBuddy is older than 1.3.0 (said after the tap) | Update BamBuddy, or load filament from the AMS HT on the printer's screen. |
+| **Load** on an AMS HT | PrintBuddy is older than BamBuddy 1.3.0 (said after the tap) | Update PrintBuddy, or load filament from the AMS HT on the printer's screen. |
 | **Reset slot**, **Read the chip again** | A print runs (a paused print allows them) | Pause the print first to reset the slot or read its chip again. |
 | **Read the chip again** | Filament is loaded | Re-reading the chip works only while no filament is loaded. |
 | Power switch of nozzles and bed | A print runs or is paused | Hidden: turning a heater off would end the print |
@@ -217,8 +217,8 @@ Actions and entities refuse much the same; [When actions refuse](actions.md#when
 The tabs and controls stay the same. Three things differ:
 
 - ⋮ has no **Open device page**.
-- With no data from BamBuddy, the card says an administrator may need to enter a new API key.
-- For a printer BamBuddy no longer lists, the card does not point to **Settings → Repairs**.
+- With no data from PrintBuddy, the card says an administrator may need to enter a new API key.
+- For a printer PrintBuddy no longer lists, the card does not point to **Settings → Repairs**.
 
 ## Options
 

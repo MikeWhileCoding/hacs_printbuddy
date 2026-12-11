@@ -208,7 +208,7 @@ def test_the_switch_off_trigger_fires_once() -> None:
 def test_the_read_only_advice_stays_gone() -> None:
     """A key lacking a permission is refused, so nothing may tell of a
     read-only mode, of any key that works, or of the forms before: AMS IDs by
-    place, plug IDs by BamBuddy's number."""
+    place, plug IDs by PrintBuddy's number."""
     texts = {"README.md (root)": _README, **_pages()}
     for gone in (
         "Unsure? Start with this alone",
@@ -222,9 +222,9 @@ def test_the_read_only_advice_stays_gone() -> None:
         "Controls appear only when the API key has",
         "off at first",
         "starts unticked",
-        "Copy it again from BamBuddy",
+        "Copy it again from PrintBuddy",
         "_ams_a_humidity",
-        "A smart plug's carry BamBuddy's number of the plug",
+        "A smart plug's carry PrintBuddy's number of the plug",
     ):
         assert [name for name, text in texts.items() if gone in text] == [], gone
 
@@ -239,7 +239,7 @@ def test_a_refused_key_is_explained() -> None:
 def test_ams_entity_ids_name_the_unit() -> None:
     """AMS entity IDs carry the unit's model and serial; a unit without one
     (the AMS Lite before #3348, a serial of "N/A") the printer's serial and
-    its letter until BamBuddy reports its own, then a notice lists the
+    its letter until PrintBuddy reports its own, then a notice lists the
     renamed IDs."""
     entities, filament = page("entities.md"), page("ams-and-filament.md")
     assert "sensor.ams_2_pro_19c06a000000001_humidity" in entities
@@ -247,8 +247,8 @@ def test_ams_entity_ids_name_the_unit() -> None:
     assert "maziggy/bambuddy/issues/3348" in entities
     assert "the plain entity IDs; otherwise they end in `_2`" in filament
     # A replacement AMS Lite without a serial stays the same device.
-    assert "stays the same device while BamBuddy reports no serial" in filament
-    # Known limitations: the AMS Lite until BamBuddy reports its serial.
+    assert "stays the same device while PrintBuddy reports no serial" in filament
+    # Known limitations: the AMS Lite until PrintBuddy reports its serial.
     limitations = page("troubleshooting.md")
     assert "**AMS Lite without its serial number:**" in limitations
     assert "maziggy/bambuddy/issues/3348" in limitations
@@ -258,15 +258,15 @@ def test_ams_entity_ids_name_the_unit() -> None:
 
 
 def test_the_pages_say_how_plugs_are_known() -> None:
-    """A plug's entities belong to what it switches, its device to BamBuddy's plug."""
+    """A plug's entities belong to what it switches, its device to PrintBuddy's plug."""
     plugs = page("smart-plugs.md")
     for line in (
         "Its entities belong to what it switches:",
         "| Tasmota | Its IP address |",
         "| Home Assistant | Its entity |",
-        "| MQTT | Its topic and the path BamBuddy reads there |",
-        "| REST | The plug in BamBuddy |",
-        "**A Tasmota plug is known by its IP address,** the only thing BamBuddy knows it by. If that address changes, for example through DHCP, "
+        "| MQTT | Its topic and the path PrintBuddy reads there |",
+        "| REST | The plug in PrintBuddy |",
+        "**A Tasmota plug is known by its IP address,** the only thing PrintBuddy knows it by. If that address changes, for example through DHCP, "
         "the plug gets new entities and entity IDs, and its device stays. So give it a fixed address.",
         "- **Pointed at another device:** the plug keeps its device and gets new entities.",
         "- **Two plugs swapped:** they keep their devices and swap their entities, with their history.",
@@ -346,9 +346,9 @@ def test_the_readmes_links_to_pages_exist() -> None:
     links = _links(_README)
     assert [link for link in links if not link.startswith("#") and not _is_address(link)] == []
     pages = [
-        link.removeprefix("https://github.com/Spegeli/hacs_bambuddy/blob/main/")
+        link.removeprefix("https://github.com/MikeWhileCoding/hacs_printbuddy/blob/main/")
         for link in links
-        if link.startswith("https://github.com/Spegeli/hacs_bambuddy/blob/main/")
+        if link.startswith("https://github.com/MikeWhileCoding/hacs_printbuddy/blob/main/")
     ]
     assert len([link for link in pages if link.startswith("documentation/")]) >= 10
     dead = [_dead_end(_ROOT / "README.md", link) for link in pages]
