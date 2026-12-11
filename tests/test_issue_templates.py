@@ -20,8 +20,8 @@ def _fields(form: str) -> dict[str, dict[str, Any]]:
 
 
 def test_the_bug_report_asks_for_the_three_versions():
-    """Which integration, which Home Assistant, which BamBuddy: without all
-    three a report cannot be reproduced -- BamBuddy's API changes between
+    """Which integration, which Home Assistant, which PrintBuddy: without all
+    three a report cannot be reproduced -- PrintBuddy's API changes between
     its releases."""
     fields = _fields("bug_report.yml")
     for version in ("integration_version", "ha_version", "bambuddy_version"):
@@ -35,18 +35,5 @@ def test_the_bug_form_asks_whether_bambuddys_authentication_is_on() -> None:
     assert "key_permissions" not in fields
     auth = fields["bambuddy_auth"]
     assert auth["type"] == "dropdown"
-    assert auth["attributes"]["label"] == "Authentication in BamBuddy"
+    assert auth["attributes"]["label"] == "Authentication in PrintBuddy"
     assert auth["attributes"]["options"] == ["On", "Off", "Not sure"]
-
-
-def test_questions_go_to_the_integrations_forum_thread() -> None:
-    """A "How do I …?" is no bug: the chooser sends it to the integration's
-    own thread in the Home Assistant Community Forum, before the general
-    forum (as hacs_bitpanda does)."""
-    links = yaml.safe_load((_FORMS / "config.yml").read_text(encoding="utf-8"))["contact_links"]
-    urls = [link["url"] for link in links]
-    thread = "https://community.home-assistant.io/t/1029750"
-    assert thread in urls
-    assert urls.index(thread) < urls.index("https://community.home-assistant.io")
-    question = next(link for link in links if link["url"] == thread)
-    assert question["name"] == "Questions about this integration"

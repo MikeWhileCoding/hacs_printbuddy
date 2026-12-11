@@ -14,13 +14,13 @@ body:
     attributes:
       label: Before you start
       options:
-        - label: I read the [Troubleshooting](https://github.com/Spegeli/hacs_bambuddy#-troubleshooting) section.
+        - label: I read the [Troubleshooting](https://github.com/MikeWhileCoding/hacs_printbuddy#-troubleshooting) section.
           required: true
-        - label: I searched [existing issues](https://github.com/Spegeli/hacs_bambuddy/issues?q=is%3Aissue) and this is not a duplicate.
+        - label: I searched [existing issues](https://github.com/MikeWhileCoding/hacs_printbuddy/issues?q=is%3Aissue) and this is not a duplicate.
           required: true
-        - label: I am running the [latest release](https://github.com/Spegeli/hacs_bambuddy/releases) of this integration.
+        - label: I am running the [latest release](https://github.com/MikeWhileCoding/hacs_printbuddy/releases) of this integration.
           required: true
-        - label: The problem lies in this integration, not in BamBuddy itself — those go to [BamBuddy's issue tracker](https://github.com/maziggy/bambuddy/issues).
+        - label: The problem lies in this integration, not in PrintBuddy itself — those go to [PrintBuddy's issue tracker](https://github.com/vmhomelab/printbuddy/issues).
           required: true
 
   - type: dropdown
@@ -40,7 +40,7 @@ body:
         - Smart plugs
         - Maintenance
         - Dashboard card
-        - BamBuddy instance sensors and updates
+        - PrintBuddy instance sensors and updates
         - Documentation
         - Other
     validations:
@@ -50,7 +50,7 @@ body:
     id: integration_version
     attributes:
       label: Integration version
-      description: Settings → Marketplace → BamBuddy, HACS → BamBuddy, or the `version` field in `manifest.json`.
+      description: Settings → Marketplace → PrintBuddy, HACS → PrintBuddy, or the `version` field in `manifest.json`.
       placeholder: e.g. 2.0.0
     validations:
       required: true
@@ -78,8 +78,8 @@ body:
   - type: input
     id: bambuddy_version
     attributes:
-      label: BamBuddy version
-      description: Settings → Devices & services → BamBuddy → the BamBuddy device (*Version …*), or the foot of BamBuddy's own menu.
+      label: PrintBuddy version
+      description: Settings → Devices & services → PrintBuddy → the PrintBuddy device (*Version …*), or the foot of PrintBuddy's own menu.
       placeholder: e.g. 1.2.5.7
     validations:
       required: true
@@ -96,8 +96,8 @@ body:
   - type: dropdown
     id: bambuddy_auth
     attributes:
-      label: Authentication in BamBuddy
-      description: Is authentication on in BamBuddy (Settings → Authentication)? The integration needs an API key with Read Status, Control Printer and Manage Maintenance either way — see the README's [Create an API key](https://github.com/Spegeli/hacs_bambuddy#create-an-api-key).
+      label: Authentication in PrintBuddy
+      description: Is authentication on in PrintBuddy (Settings → Authentication)? The integration needs an API key with Read Status, Control Printer and Manage Maintenance either way — see the README's [Create an API key](https://github.com/MikeWhileCoding/hacs_printbuddy#create-an-api-key).
       options:
         - "On"
         - "Off"
@@ -117,7 +117,7 @@ body:
     id: expected
     attributes:
       label: What did you expect instead?
-      description: If a value is wrong, give the correct one and where you read it — BamBuddy's interface or the printer's display.
+      description: If a value is wrong, give the correct one and where you read it — PrintBuddy's interface or the printer's display.
     validations:
       required: true
 
@@ -147,7 +147,7 @@ body:
       label: Relevant log output
       description: |
         Settings → System → Logs → filter for `bambuddy`.
-        For more detail: on the BamBuddy integration page, ⋮ → **Enable debug logging**, reproduce the problem, then disable it — the log downloads.
+        For more detail: on the PrintBuddy integration page, ⋮ → **Enable debug logging**, reproduce the problem, then disable it — the log downloads.
         Or add this to `configuration.yaml`, restart, and reproduce:
 
         ```yaml
@@ -165,7 +165,7 @@ body:
     id: diagnostics
     attributes:
       label: Diagnostics
-      description: Settings → Devices & services → BamBuddy → ⋮ on your BamBuddy entry (named `BamBuddy (<host>)` unless you renamed it) → Download diagnostics. The API key, addresses, serial numbers, access codes and the names of print jobs are left out automatically; the names of printers and plugs stay in. Use the entry's, not a device's (a device's file is named after the device, serial number included). If the field refuses it as too long, leave it empty and attach the file, zipped, to a comment once the issue is open.
+      description: Settings → Devices & services → PrintBuddy → ⋮ on your PrintBuddy entry (named `PrintBuddy (<host>)` unless you renamed it) → Download diagnostics. The API key, addresses, serial numbers, access codes and the names of print jobs are left out automatically; the names of printers and plugs stay in. Use the entry's, not a device's (a device's file is named after the device, serial number included). If the field refuses it as too long, leave it empty and attach the file, zipped, to a comment once the issue is open.
       render: json
     validations:
       required: false
@@ -182,5 +182,5 @@ body:
     attributes:
       value: |
         > [!WARNING]
-        > **Never paste your BamBuddy API key.** The integration keeps it, the camera's stream token and the printers' access codes out of its log and its diagnostics; a screenshot or another integration's log may not. Its log names your printers and plugs, and may name an AMS unit's serial number.
-        > If you posted a key by accident, delete it in BamBuddy (**Settings → API Keys**) at once and create a new one.
+        > **Never paste your PrintBuddy API key.** The integration keeps it, the camera's stream token and the printers' access codes out of its log and its diagnostics; a screenshot or another integration's log may not. Its log names your printers and plugs, and may name an AMS unit's serial number.
+        > If you posted a key by accident, delete it in PrintBuddy (**Settings → API Keys**) at once and create a new one.

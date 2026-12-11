@@ -11,7 +11,7 @@ from pathlib import Path
 import yaml
 
 _ROOT = Path(__file__).parent.parent
-_PRIVATE_REPORT = "https://github.com/Spegeli/hacs_bambuddy/security/advisories/new"
+_PRIVATE_REPORT = "https://github.com/MikeWhileCoding/hacs_printbuddy/security/advisories/new"
 
 
 def _read(name: str) -> str:

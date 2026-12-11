@@ -1,17 +1,14 @@
 blank_issues_enabled: false
 contact_links:
   - name: Troubleshooting
-    url: https://github.com/Spegeli/hacs_bambuddy/blob/main/documentation/troubleshooting.md
+    url: https://github.com/MikeWhileCoding/hacs_printbuddy/blob/main/documentation/troubleshooting.md
     about: Entity unavailable, integration not loading, camera not showing? Check here first.
-  - name: Questions about this integration
-    url: https://community.home-assistant.io/t/1029750
-    about: How do I …? Ask in the integration's thread in the Home Assistant Community Forum.
-  - name: BamBuddy itself
-    url: https://github.com/maziggy/bambuddy/issues
-    about: Problems with BamBuddy, its web interface or its printer connection belong to the BamBuddy project.
+  - name: PrintBuddy itself
+    url: https://github.com/vmhomelab/printbuddy/issues
+    about: Problems with PrintBuddy, its web interface or its printer connection belong to the PrintBuddy project.
   - name: Home Assistant Community Forum
     url: https://community.home-assistant.io
     about: General Home Assistant questions unrelated to this integration.
   - name: Report a security vulnerability
-    url: https://github.com/Spegeli/hacs_bambuddy/security/advisories/new
+    url: https://github.com/MikeWhileCoding/hacs_printbuddy/security/advisories/new
     about: Found a vulnerability? Report it privately here — never in a public issue.

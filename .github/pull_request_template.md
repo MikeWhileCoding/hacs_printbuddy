@@ -20,7 +20,7 @@
 ## How was this tested?
 
 <!--
-Which Home Assistant and BamBuddy version, which printer model?
+Which Home Assistant and PrintBuddy version, which printer model?
 Never try the print controls on a printer that is printing.
 -->
 
